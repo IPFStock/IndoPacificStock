@@ -251,12 +251,16 @@
       }
     }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site-header.css?v=3" />
 </head>
 <body>
 
   <header class="site-header">
     <div class="layout-rail site-header-rail">
-      <a href="index.html" class="logo" aria-label="Indo Pacific Stock home">
+      <a href="/" class="logo" aria-label="Indo Pacific Stock home">
         <svg class="logo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path fill="#1D6FA8" d="M14.533 9.034L12.816 1.632A10.40 10.40 0 0 1 21.608 8.020L15.792 12.910Z"/>
           <path fill="#1D6FA8" d="M15.603 13.492L22.113 9.572A10.40 10.40 0 0 1 18.754 19.908L12.306 15.888Z"/>
@@ -268,10 +272,10 @@
         <span class="logo-wordmark">Indo Pacific Stock</span>
       </a>
       <nav class="header-nav" aria-label="Site navigation">
-        <a href="index.html" class="inquire-link">Archive</a>
-        <a href="collections/" class="inquire-link">Collections</a>
-        <a href="licensing-guide.html" class="inquire-link is-current" aria-current="page">How it Works</a>
-        <a href="inquire.html" class="inquire-link">Inquire</a>
+        <a href="/collections/" class="inquire-link">Collections</a>
+        <a href="/licensing-guide.html" class="inquire-link is-current" aria-current="page">How it Works</a>
+        <a href="/?cart=1" class="inquire-link cart-link">Cart<span class="shot-list-count" data-cart-count hidden>0</span></a>
+        <a href="/inquire.html" class="inquire-link inquire-cta">Inquire</a>
       </nav>
     </div>
   </header>
@@ -333,5 +337,6 @@
     <p class="site-footer-line">© 2026 Indo Pacific Stock · All footage rights reserved · <a href="terms.html">Terms</a> · <a href="license-terms.html">License Terms</a> · <a href="privacy.html">Privacy</a></p>
   </footer>
 
+  <script src="/header-cart.js?v=3"></script>
 </body>
 </html>

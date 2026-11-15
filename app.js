@@ -623,8 +623,8 @@ class ArchiveGridPaginator {
     this.loadMoreBtn.hidden = false;
     this.loadMoreBtn.disabled = remaining <= 0;
     this.loadMoreBtn.textContent = remaining > 0
-      ? `[ Load More Cinematic Assets ] (${remaining} remaining)`
-      : '[ All Premier Assets Loaded ]';
+      ? 'Load more clips'
+      : 'All clips loaded';
   }
 }
 

@@ -87,15 +87,21 @@ body {
 .logo:hover { opacity: 0.88; }
 .logo-icon { width: 1.5rem; height: 1.5rem; display: block; flex-shrink: 0; }
 .logo-wordmark {
-  font-size: 1.25rem; font-weight: 500; line-height: 1; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text); white-space: nowrap;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.02rem; font-weight: 500; line-height: 1; letter-spacing: -0.01em;
+  text-transform: none; color: var(--text); white-space: nowrap;
 }
-.header-nav { display: flex; align-items: center; gap: 1.35rem; }
+.header-nav { display: flex; align-items: center; gap: 1.65rem; }
 .inquire-link {
   font-size: 0.82rem; font-weight: 400; color: var(--text-secondary);
   text-decoration: none; transition: color 0.2s ease;
 }
 .inquire-link:hover, .inquire-link.is-current { color: var(--accent); }
+.inquire-cta, .inquire-cta:hover, .inquire-cta.is-current {
+  padding: 0.48rem 0.85rem; border-radius: 999px; background: #1D6FA8; color: #fff; font-weight: 600;
+}
+.inquire-cta:hover { background: #185B8A; }
+.cart-link { display: inline-flex; align-items: center; gap: 0.35rem; }
 main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.5rem; }
 .kicker {
   margin: 0 0 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
@@ -210,10 +216,12 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
   .clip-layout { grid-template-columns: 1fr; gap: 1.25rem; }
 }
 @media (max-width: 768px) {
-  .logo-wordmark { font-size: 0.82rem; letter-spacing: 0.06em; }
-  .header-nav { gap: 0.85rem; }
-  .inquire-link { font-size: 0.75rem; }
-  main { padding-top: calc(var(--header-h) + 1.5rem); }
+  .site-header { height: auto; }
+  .site-header-rail { height: auto; flex-wrap: wrap; padding-top: 0.7rem; padding-bottom: 0.6rem; row-gap: 0.35rem; }
+  .logo-wordmark { font-size: 0.98rem; letter-spacing: 0; }
+  .header-nav { width: 100%; justify-content: flex-start; gap: 1rem; }
+  .inquire-link { font-size: 0.78rem; }
+  main { padding-top: 8rem; }
 }
 """
 
@@ -595,11 +603,19 @@ def format_duration_label(
 
 
 def header_html(active: str | None = None) -> str:
-    def nav(href: str, label: str, key: str) -> str:
-        cls = "inquire-link is-current" if active == key else "inquire-link"
+    def nav(href: str, label: str, key: str, cta: bool = False) -> str:
+        classes = ["inquire-link"]
+        if cta:
+            classes.append("inquire-cta")
+        if active == key:
+            classes.append("is-current")
         current = ' aria-current="page"' if active == key else ""
-        return f'<a href="{href}" class="{cls}"{current}>{label}</a>'
+        return f'<a href="{href}" class="{" ".join(classes)}"{current}>{label}</a>'
 
+    cart = (
+        '<a href="/?cart=1" class="inquire-link cart-link">Cart'
+        '<span class="shot-list-count" data-cart-count hidden>0</span></a>'
+    )
     return f"""
   <header class="site-header">
     <div class="layout-rail site-header-rail">
@@ -610,7 +626,8 @@ def header_html(active: str | None = None) -> str:
       <nav class="header-nav" aria-label="Site navigation">
         {nav('/collections/', 'Collections', 'collections')}
         {nav('/licensing-guide.html', 'How it Works', 'guide')}
-        {nav('/inquire.html', 'Inquire', 'inquire')}
+        {cart}
+        {nav('/inquire.html', 'Inquire', 'inquire', True)}
       </nav>
     </div>
   </header>
@@ -680,12 +697,17 @@ def page_shell(
   <meta name="twitter:title" content="{esc(title)}" />
   <meta name="twitter:description" content="{esc(description)}" />
   <meta name="twitter:image" content="{esc(image)}" />
-{ld}  <style>{SHARED_CSS}</style>
+{ld}  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>{SHARED_CSS}</style>
+  <link rel="stylesheet" href="/site-header.css?v=3" />
 </head>
 <body>
 {header_html(active_nav)}
 {body}
 {footer_html()}
+  <script src="/header-cart.js?v=3"></script>
 </body>
 </html>
 """
