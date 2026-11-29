@@ -939,8 +939,30 @@
       cursor: default;
     }
 
+    a.broadcast-partner {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.broadcast-partner:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
     .broadcast-partner:hover {
       opacity: 0.8;
+    }
+
+    .broadcast-partner-wordmark {
+      font-family: var(--display);
+      font-size: clamp(0.92rem, 1.5vw, 1.15rem);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      color: #111;
+      white-space: nowrap;
     }
 
     .broadcast-partner-logo {
@@ -2578,18 +2600,30 @@
       <div class="broadcast-partners">
         <p class="broadcast-partners-label">Featured broadcast partners</p>
         <div class="broadcast-partners-row">
-          <div class="broadcast-partner">
-            <img class="broadcast-partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/4/41/BBC_Logo_2021.svg" alt="BBC" width="68" height="22" decoding="async" />
-          </div>
+          <a
+            class="broadcast-partner"
+            href="https://www.bbc.co.uk/programmes/m002zl67"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Blue Planet III, Tropical Seas episode on BBC"
+          >
+            <span class="broadcast-partner-wordmark">Blue Planet III</span>
+          </a>
           <div class="broadcast-partner">
             <img class="broadcast-partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/3/31/National_Geographic_Society_logo.svg" alt="National Geographic" width="148" height="22" decoding="async" />
           </div>
           <div class="broadcast-partner">
             <img class="broadcast-partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" width="84" height="22" decoding="async" />
           </div>
-          <div class="broadcast-partner">
-            <img class="broadcast-partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/f/f5/History_Logo.svg" alt="History Channel" width="108" height="22" decoding="async" />
-          </div>
+          <a
+            class="broadcast-partner"
+            href="https://www.youtube.com/watch?v=B9vmNxvdYcs"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="History Channel: Save the BEYOND — Abam Sianipar, Raja Ampat"
+          >
+            <img class="broadcast-partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/f/f5/History_Logo.svg" alt="" width="108" height="22" decoding="async" />
+          </a>
           <div class="broadcast-partner">
             <img class="broadcast-partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/1/17/HBO_Max_Logo.svg" alt="HBO Max" width="92" height="22" decoding="async" />
           </div>
