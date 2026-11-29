@@ -3768,23 +3768,23 @@
     function displayTitle(title) {
       const raw = String(title || '').trim();
       if (!raw) return '';
-      const places = new Set([
-        'raja', 'ampat', 'komodo', 'cenderawasih', 'lembeh', 'sulawesi', 'bali', 'banda',
-        'sumbawa', 'flores', 'papua', 'indonesia', 'nabire', 'kwatisore', 'gam', 'dampier',
-        'sangeang', 'misool', 'waigeo', 'alor', 'wakatobi',
-      ]);
+      const small = new Set(['a', 'an', 'the', 'and', 'or', 'of', 'in', 'on', 'at', 'to', 'for', 'from', 'with']);
       const keepUpper = /^(r3d|red|uhd|hd|raw|prores|4k|5k|6k|8k)$/i;
-      return raw.split(/\s+/).map((word, index) => {
+      const words = raw.split(/\s+/);
+      return words.map((word, index) => {
         const bare = word.replace(/[^A-Za-z0-9]/g, '');
-        if (keepUpper.test(bare) || (/\d/.test(bare) && /[A-Za-z]/.test(bare) && bare.length <= 8)) {
+        if (!bare) return word;
+        if (keepUpper.test(bare)) {
+          return word.replace(bare, bare.toUpperCase());
+        }
+        if (/\d/.test(bare) && /[A-Za-z]/.test(bare) && bare.length <= 8) {
           return word;
         }
-        const lower = word.toLowerCase();
-        const letters = lower.replace(/[^a-z]/g, '');
-        if (index === 0 || places.has(letters)) {
-          return lower.charAt(0).toUpperCase() + lower.slice(1);
-        }
-        return lower;
+        const lower = bare.toLowerCase();
+        const titled = (small.has(lower) && index !== 0 && index !== words.length - 1)
+          ? lower
+          : lower.charAt(0).toUpperCase() + lower.slice(1);
+        return word.replace(bare, titled);
       }).join(' ');
     }
 
@@ -4431,7 +4431,7 @@
       if (!data?.slug) return;
 
       activeAsset = data;
-      modalTitleLink.textContent = data.title;
+      modalTitleLink.textContent = displayTitle(data.title);
       modalTitleLink.href = clipPagePath(data.slug);
       modalMeta.textContent = buildMetaLine(data);
       updateModalLicensing(data);
