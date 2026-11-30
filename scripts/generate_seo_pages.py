@@ -783,7 +783,12 @@ def master_delivery_label(clip: dict) -> str:
     return f"{native}; 4K ProRes 422 HQ; 1080p Master"
 
 
-def build_clip_page(clip: dict, catalog: list[dict], take_labels: dict[str, str] | None = None) -> str:
+def build_clip_page(
+    clip: dict,
+    catalog: list[dict],
+    take_labels: dict[str, str] | None = None,
+    duplicate_notes: dict[str, str] | None = None,
+) -> str:
     take_labels = take_labels or {}
     slug = clip["slug"]
     base_title = clip.get("title") or slug
@@ -800,7 +805,10 @@ def build_clip_page(clip: dict, catalog: list[dict], take_labels: dict[str, str]
         meta_source = f"{unique_line} {original_description}".strip()
     else:
         meta_source = original_description
-    page_title = f"{title} | License R3D Stock Footage | {SITE_NAME}"
+    note = (duplicate_notes or {}).get(slug) or ""
+    if note and note not in meta_source:
+        meta_source = f"{meta_source.rstrip('. ')}. {note}".strip()
+    page_title = f"{title} | R3D Stock Footage"
     meta_desc = meta_source[:155] + ("…" if len(meta_source) > 155 else "")
     specs = clip.get("technicalSpecs") or {}
     keywords = clip.get("keywords") or []
@@ -842,6 +850,16 @@ def build_clip_page(clip: dict, catalog: list[dict], take_labels: dict[str, str]
         json_ld["thumbnailUrl"] = still
     if schema_duration:
         json_ld["duration"] = schema_duration
+    breadcrumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Collections", "item": f"{SITE}/collections/"},
+            {"@type": "ListItem", "position": 3, "name": title, "item": clip_url(slug)},
+        ],
+    }
+    json_ld = [json_ld, breadcrumb_ld]
     specs_rows = []
     for label, value in [
         ("Region", clip.get("region")),
@@ -2356,12 +2374,29 @@ def main() -> None:
     reset_dir(CLIP_DIR)
     reset_dir(COLLECTIONS_DIR)
     take_labels = take_label_map(clips)
+    description_groups: dict[str, list[dict]] = defaultdict(list)
+    for clip in clips:
+        desc = (clip.get("description") or "").strip()
+        if desc:
+            description_groups[desc].append(clip)
+    duplicate_notes: dict[str, str] = {}
+    for group in description_groups.values():
+        if len(group) < 2:
+            continue
+        for clip in group:
+            code = clip_code(clip)
+            slug = clip.get("slug")
+            if slug and code:
+                duplicate_notes[slug] = f"Clip ID {code}."
 
     for clip in clips:
         slug = clip["slug"]
         out = CLIP_DIR / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(build_clip_page(clip, clips, take_labels), encoding="utf-8")
+        out.write_text(
+            build_clip_page(clip, clips, take_labels, duplicate_notes),
+            encoding="utf-8",
+        )
 
     defs = collection_defs()
     counts: dict[str, int] = {}
