@@ -454,6 +454,7 @@
     }
 
     .shot-list-clear-btn,
+    .shot-list-copy-btn,
     .shot-list-submit-btn {
       width: 100%;
       padding: 0.8rem 1rem;
@@ -467,13 +468,15 @@
       transition: background var(--transition), color var(--transition), border-color var(--transition);
     }
 
-    .shot-list-clear-btn {
+    .shot-list-clear-btn,
+    .shot-list-copy-btn {
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text-secondary);
     }
 
-    .shot-list-clear-btn:hover {
+    .shot-list-clear-btn:hover,
+    .shot-list-copy-btn:hover {
       border-color: var(--border-strong);
       color: var(--text);
     }
@@ -2789,6 +2792,7 @@
         <ul class="shot-list-items" id="shot-list-items" hidden></ul>
       </div>
       <div class="shot-list-drawer-footer" id="shot-list-drawer-footer" hidden>
+        <button type="button" class="shot-list-copy-btn" id="shot-list-copy-btn">Copy link</button>
         <button type="button" class="shot-list-clear-btn" id="shot-list-clear-btn">Clear Cart</button>
         <button type="button" class="shot-list-submit-btn" id="shot-list-submit-btn">Submit License Request</button>
       </div>
@@ -2902,7 +2906,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
-  <script src="cart.js"></script>
+  <script src="cart.js?v=2"></script>
   <script>
   (async function () {
     'use strict';
@@ -2950,6 +2954,7 @@
     const shotListItems = document.getElementById('shot-list-items');
     const shotListFooter = document.getElementById('shot-list-drawer-footer');
     const shotListClearBtn = document.getElementById('shot-list-clear-btn');
+    const shotListCopyBtn = document.getElementById('shot-list-copy-btn');
     const shotListSubmitBtn = document.getElementById('shot-list-submit-btn');
 
     const PRICING_TIERS = {
@@ -3100,6 +3105,26 @@
       if (licenseCart.count() === 0) return;
       licenseCart.clear();
       showToast('Cart cleared.');
+    });
+
+    shotListCopyBtn.addEventListener('click', async () => {
+      const items = licenseCart.items;
+      if (items.length === 0) return;
+      const url = window.IPFStockCart.buildShotListUrl(items);
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (err) {
+        const area = document.createElement('textarea');
+        area.value = url;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      showToast('Link copied.');
     });
 
     shotListSubmitBtn.addEventListener('click', submitShotListRequest);
@@ -4320,19 +4345,25 @@
 
       loadedCards = sortCatalogCards(loadedCards, featuredSlugs);
 
-      cards = loadedCards;
-      updatePageSeoKeywords();
-      filterController.initTaxonomyFromCatalog();
-      filterController.mountCatalog(cards);
+      const queryFromUrl = (new URLSearchParams(window.location.search).get('q') || '').trim();
+      if (queryFromUrl) searchInput.value = queryFromUrl;
+
+      function showCatalog(nextCards) {
+        cards = nextCards;
+        updatePageSeoKeywords();
+        filterController.initTaxonomyFromCatalog();
+        filterController.mountCatalog(cards);
+        if (!queryFromUrl) return;
+        filterController.updateSearchChrome();
+        filterController.filterArchive({ scrollToGrid: true });
+      }
+
+      showCatalog(loadedCards);
 
       try {
         const syncedCards = await syncCatalogWithGithub(loadedCards);
         if (syncedCards.length !== loadedCards.length) {
-          loadedCards = sortCatalogCards(syncedCards, featuredSlugs);
-          cards = loadedCards;
-          updatePageSeoKeywords();
-          filterController.initTaxonomyFromCatalog();
-          filterController.mountCatalog(cards);
+          showCatalog(sortCatalogCards(syncedCards, featuredSlugs));
         }
       } catch (err) {
         console.warn('Live GitHub sync skipped:', err.message);

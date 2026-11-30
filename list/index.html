@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shot list — Indo Pacific Stock</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="A private shot list of rights-managed clips from Indo Pacific Stock." />
+  <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon-16.png?v=2" type="image/png" sizes="16x16" />
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site-header.css?v=3" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #F8FAFC; --surface: #FFFFFF; --border: #E6E8EA; --text: #0F172A;
+      --text-secondary: #334155; --muted: #64748b; --accent: #1D6FA8;
+      --font: "Inter", system-ui, sans-serif;
+    }
+    body {
+      margin: 0; font-family: var(--font); background: var(--bg); color: var(--text);
+      line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column;
+    }
+    main { flex: 1; padding: 5.5rem 0 3rem; }
+    .layout-rail { width: 100%; max-width: 75rem; margin: 0 auto; padding: 0 1.5rem; }
+    .kicker {
+      margin: 0 0 0.4rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    h1 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.25; }
+    .lead { margin: 0.7rem 0 0; max-width: 40rem; color: var(--text-secondary); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.15rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.7rem 1rem; border-radius: 8px; font: inherit; font-size: 0.88rem;
+      font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--accent);
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #185B8A; }
+    .btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:disabled { opacity: 0.55; cursor: default; }
+    .list { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+    article {
+      display: grid; grid-template-columns: 220px 1fr; gap: 1rem; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    }
+    .still { background: #0F172A; aspect-ratio: 16/9; }
+    .still img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .copy { padding: 0.85rem 1rem 0.95rem 0; }
+    .id { font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--muted); }
+    h2 { margin: 0.15rem 0 0.3rem; font-size: 1rem; }
+    h2 a { color: inherit; text-decoration: none; }
+    h2 a:hover { color: var(--accent); }
+    .meta { margin: 0; color: var(--text-secondary); font-size: 0.88rem; }
+    .missing { padding: 1rem 1.1rem; color: var(--muted); }
+    .status { margin-top: 1rem; color: var(--muted); }
+    .toast {
+      position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+      background: #0F172A; color: #fff; padding: 0.65rem 0.9rem; border-radius: 8px;
+      font-size: 0.85rem; opacity: 0; pointer-events: none; transition: opacity 160ms ease;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 700px) {
+      article { grid-template-columns: 1fr; }
+      .copy { padding: 0.85rem 1rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="layout-rail site-header-rail">
+      <a href="/" class="logo" aria-label="Indo Pacific Stock home">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path fill="#1D6FA8" d="M14.533 9.034L12.816 1.632A10.40 10.40 0 0 1 21.608 8.020L15.792 12.910Z"/>
+          <path fill="#1D6FA8" d="M15.603 13.492L22.113 9.572A10.40 10.40 0 0 1 18.754 19.908L12.306 15.888Z"/>
+          <path fill="#1D6FA8" d="M11.694 15.888L17.434 20.867A10.40 10.40 0 0 1 6.566 20.867L8.397 13.492Z"/>
+          <path fill="#1D6FA8" d="M8.208 12.910L5.246 19.908A10.40 10.40 0 0 1 1.887 9.572L9.467 9.034Z"/>
+          <path fill="#1D6FA8" d="M9.962 8.675L2.392 8.020A10.40 10.40 0 0 1 11.184 1.632L14.038 8.675Z"/>
+          <circle cx="12" cy="12" r="10.40" stroke="#1D6FA8" stroke-width="0.9"/>
+        </svg>
+        <span class="logo-wordmark">Indo Pacific Stock</span>
+      </a>
+      <nav class="header-nav" aria-label="Site navigation">
+        <a href="/collections/" class="inquire-link">Collections</a>
+        <a href="/licensing-guide.html" class="inquire-link">How it Works</a>
+        <a href="/?cart=1" class="inquire-link cart-link">Cart<span class="shot-list-count" data-cart-count hidden>0</span></a>
+        <a href="/inquire.html" class="inquire-link inquire-cta">Inquire</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout-rail">
+      <p class="kicker">Shot list</p>
+      <h1 id="title">Shared selects</h1>
+      <p class="lead" id="lead">Loading the clips in this link.</p>
+      <div class="actions" id="actions" hidden>
+        <button type="button" class="btn btn-primary" id="add-btn">Add these to my cart</button>
+        <button type="button" class="btn btn-secondary" id="license-btn">License this list</button>
+        <button type="button" class="btn btn-secondary" id="copy-btn">Copy link</button>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/cart.js?v=2"></script>
+  <script src="/header-cart.js"></script>
+  <script>
+    const cartApi = window.IPFStockCart;
+    const params = new URLSearchParams(window.location.search);
+    const codes = cartApi.parseShotListParam(params.get('c') || '');
+    const titleEl = document.getElementById('title');
+    const leadEl = document.getElementById('lead');
+    const listEl = document.getElementById('list');
+    const actionsEl = document.getElementById('actions');
+    const addBtn = document.getElementById('add-btn');
+    const licenseBtn = document.getElementById('license-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    let found = [];
+
+    function toast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function esc(value) {
+      return String(value || '').replace(/[&<>"]/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
+      }[ch]));
+    }
+
+    function durationLabel(clip) {
+      const spec = clip.technicalSpecs || {};
+      const seconds = Number(spec.durationSeconds);
+      if (Number.isFinite(seconds) && seconds > 0) {
+        const total = Math.round(seconds);
+        const minutes = Math.floor(total / 60);
+        const remain = String(total % 60).padStart(2, '0');
+        return `${minutes}:${remain}`;
+      }
+      return spec.duration || '';
+    }
+
+    function cartItem(clip) {
+      const spec = clip.technicalSpecs || {};
+      const license = String(clip.licenseType || '').toLowerCase();
+      const tier = String(clip.pricingTier || '').toLowerCase();
+      return {
+        slug: clip.slug,
+        reelId: spec.originalCameraCode || spec.fileName || clip.slug,
+        title: clip.title || clip.slug,
+        licenseLabel: license === 'editorial' ? 'Editorial' : 'Commercial',
+        tierLabel: tier === 'premium' ? 'Premium' : 'Standard',
+        duration: durationLabel(clip),
+        region: clip.region || '',
+      };
+    }
+
+    function paintCount() {
+      document.querySelectorAll('[data-cart-count]').forEach((el) => {
+        const count = new cartApi.LicenseCart().count();
+        el.textContent = String(count);
+        el.hidden = count === 0;
+      });
+    }
+
+    function addFoundToCart() {
+      const licenseCart = new cartApi.LicenseCart();
+      let added = 0;
+      found.forEach((clip) => {
+        if (licenseCart.add(cartItem(clip))) added += 1;
+      });
+      paintCount();
+      return added;
+    }
+
+    function render(resolved) {
+      const count = resolved.filter((item) => item.clip).length;
+      found = resolved.map((item) => item.clip).filter(Boolean);
+      if (!codes.length) {
+        titleEl.textContent = 'No shot list in this link';
+        leadEl.textContent = 'Add clips to the cart, then choose Copy link. The address you send opens this page.';
+        return;
+      }
+      titleEl.textContent = count === 1 ? '1 clip' : `${count} clips`;
+      const missing = resolved.length - count;
+      leadEl.textContent = missing
+        ? `${missing} ${missing === 1 ? 'code was' : 'codes were'} not in the archive.`
+        : 'Stills, clip IDs, and durations for this select.';
+      actionsEl.hidden = count === 0;
+      listEl.innerHTML = resolved.map((item) => {
+        if (!item.clip) {
+          return `<article><div class="missing">Not in the archive · ${esc(item.code)}</div></article>`;
+        }
+        const clip = item.clip;
+        const spec = clip.technicalSpecs || {};
+        const id = cartApi.clipShareCode(spec.originalCameraCode || spec.fileName || clip.slug);
+        const thumb = `/thumbs/${encodeURIComponent(clip.slug)}.jpg`;
+        const meta = [durationLabel(clip), clip.region, spec.resolution].filter(Boolean).join(' · ');
+        return `<article>
+          <div class="still"><img src="${esc(thumb)}" alt=""></div>
+          <div class="copy">
+            <div class="id">${esc(id)}</div>
+            <h2><a href="/clip/${esc(clip.slug)}/">${esc(clip.title || clip.slug)}</a></h2>
+            <p class="meta">${esc(meta)}</p>
+          </div>
+        </article>`;
+      }).join('');
+      listEl.querySelectorAll('img').forEach((img) => {
+        img.addEventListener('error', () => { img.remove(); });
+      });
+    }
+
+    addBtn.addEventListener('click', () => {
+      const added = addFoundToCart();
+      if (added === 0) {
+        addBtn.textContent = 'Already in your cart';
+        toast('These clips are already in your cart.');
+        return;
+      }
+      addBtn.textContent = added === found.length ? 'Added to cart' : `Added ${added}`;
+      toast(added === 1 ? 'Added 1 clip to your cart.' : `Added ${added} clips to your cart.`);
+    });
+
+    licenseBtn.addEventListener('click', () => {
+      addFoundToCart();
+      window.location.href = '/inquire.html?from=cart';
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (err) {
+        const area = document.createElement('textarea');
+        area.value = url;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      toast('Link copied.');
+    });
+
+    async function load() {
+      if (!codes.length) {
+        render([]);
+        return;
+      }
+      const response = await fetch('/videos/catalog.json');
+      if (!response.ok) throw new Error(`Catalog HTTP ${response.status}`);
+      const catalog = await response.json();
+      const byCode = new Map();
+      const bySlug = new Map();
+      (catalog.clips || []).forEach((clip) => {
+        const spec = clip.technicalSpecs || {};
+        const code = cartApi.clipShareCode(spec.originalCameraCode || spec.fileName || '');
+        if (code && !byCode.has(code)) byCode.set(code, clip);
+        if (clip.slug) bySlug.set(clip.slug.toLowerCase(), clip);
+      });
+      render(codes.map((code) => ({
+        code,
+        clip: byCode.get(code) || bySlug.get(code.toLowerCase()) || null,
+      })));
+    }
+
+    load().catch((err) => {
+      leadEl.textContent = 'The catalog could not be loaded.';
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

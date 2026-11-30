@@ -112,6 +112,39 @@ function buildCartLicenseMailto(items, recipient) {
   };
 }
 
+function clipShareCode(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  const file = raw.split(/[\\/]/).pop();
+  const stem = file.replace(/\.(mp4|mov|r3d)$/i, '');
+  return stem.replace(/_/g, '-').toUpperCase();
+}
+
+function parseShotListParam(value) {
+  const seen = new Set();
+  const codes = [];
+  String(value || '').split(/[,\s]+/).forEach((part) => {
+    const code = clipShareCode(part);
+    if (!code || seen.has(code)) return;
+    seen.add(code);
+    codes.push(code);
+  });
+  return codes;
+}
+
+function buildShotListUrl(items, origin) {
+  const codes = [];
+  const seen = new Set();
+  (items || []).forEach((item) => {
+    const code = clipShareCode(item && (item.reelId || item.slug));
+    if (!code || seen.has(code)) return;
+    seen.add(code);
+    codes.push(code);
+  });
+  const base = origin || (typeof location !== 'undefined' ? location.origin : 'https://indopacificstock.com');
+  return `${base}/list/?c=${codes.join(',')}`;
+}
+
 function buildFallbackMailto(recipient, count) {
   const subject = `License Request — ${count} clips (Cart)`;
   const body = [
@@ -135,4 +168,7 @@ window.IPFStockCart = {
   MAILTO_SAFE_LENGTH,
   buildCartLicenseMailto,
   buildFallbackMailto,
+  clipShareCode,
+  parseShotListParam,
+  buildShotListUrl,
 };
