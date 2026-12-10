@@ -464,6 +464,18 @@ const TAXON_BY_LATIN = {
     family: 'Balistidae (Triggerfish)',
     latinName: 'Balistoides conspicillum',
   },
+  'balistoides viridescens': {
+    category: BROAD_TAXA.REEF_FISH,
+    species: 'Titan Triggerfish',
+    family: 'Balistidae (Triggerfish)',
+    latinName: 'Balistoides viridescens',
+  },
+  'eucrossorhinus dasypogon': {
+    category: BROAD_TAXA.APEX_PREDATORS,
+    species: 'Tasseled Wobbegong',
+    family: 'Orectolobidae (Wobbegongs)',
+    latinName: 'Eucrossorhinus dasypogon',
+  },
   'caesio caerulaurea': {
     category: BROAD_TAXA.BENTHIC_SCHOOLING,
     species: 'Blue and Gold Fusilier',
@@ -540,6 +552,10 @@ const TAXON_PATTERN_RULES = [
     taxon: TAXON_BY_LATIN['zanclus cornutus'],
   },
   {
+    pattern: /wobbegong|eucrossorhinus/i,
+    taxon: TAXON_BY_LATIN['eucrossorhinus dasypogon'],
+  },
+  {
     pattern: /white.?tip|triaenodon|reef.?shark|shark|hammerhead/i,
     taxon: TAXON_BY_LATIN['triaenodon obesus'],
   },
@@ -595,6 +611,15 @@ const TAXON_PATTERN_RULES = [
   {
     pattern: /longnose emperor|lethrinus olivaceus/i,
     taxon: TAXON_BY_LATIN['lethrinus olivaceus'],
+  },
+  {
+    pattern: /damselfish|pomacentrid/i,
+    taxon: {
+      category: BROAD_TAXA.BENTHIC_SCHOOLING,
+      species: 'Damselfish',
+      family: 'Pomacentridae (Damselfish)',
+      latinName: '',
+    },
   },
   {
     pattern: /bluefin trevally|caranx melampygus/i,
@@ -898,7 +923,7 @@ function inferTaxonomyFromSlug(slug, title) {
 
 function inferFormat(resolution, cameraFormat, codec) {
   if (resolution.includes('7680')) return '8K RED RAW';
-  if (resolution.includes('6144')) return '6K RED RAW';
+  if (resolution.includes('6144') || resolution.includes('6720')) return '6K RED RAW';
   if (resolution.includes('5120')) return '5K RED RAW';
   if (resolution.includes('4096') || resolution.includes('3840')) return '4K';
   if (cameraFormat) return `${cameraFormat} RED RAW`;
