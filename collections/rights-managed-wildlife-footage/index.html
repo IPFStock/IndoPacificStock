@@ -30,6 +30,9 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Rights-Managed Wildlife Footage", "description": "License rights-managed wildlife footage from the Indo-Pacific — marine megafauna, predators, and natural-history behavior shot on cinema cameras.", "url": "https://indopacificstock.com/collections/rights-managed-wildlife-footage/", "isPartOf": {"@type": "WebSite", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com"}, "about": "Rights-Managed Wildlife Footage", "image": "https://indopacificstock.com/thumbs/small-group-dolphins-a033-c083-0918mg-001.jpg", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://indopacificstock.com/thumbs/small-group-dolphins-a033-c083-0918mg-001.jpg"}}
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -61,15 +64,21 @@ body {
 .logo:hover { opacity: 0.88; }
 .logo-icon { width: 1.5rem; height: 1.5rem; display: block; flex-shrink: 0; }
 .logo-wordmark {
-  font-size: 1.25rem; font-weight: 500; line-height: 1; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text); white-space: nowrap;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.02rem; font-weight: 500; line-height: 1; letter-spacing: -0.01em;
+  text-transform: none; color: var(--text); white-space: nowrap;
 }
-.header-nav { display: flex; align-items: center; gap: 1.35rem; }
+.header-nav { display: flex; align-items: center; gap: 1.65rem; }
 .inquire-link {
   font-size: 0.82rem; font-weight: 400; color: var(--text-secondary);
   text-decoration: none; transition: color 0.2s ease;
 }
 .inquire-link:hover, .inquire-link.is-current { color: var(--accent); }
+.inquire-cta, .inquire-cta:hover, .inquire-cta.is-current {
+  padding: 0.48rem 0.85rem; border-radius: 999px; background: #1D6FA8; color: #fff; font-weight: 600;
+}
+.inquire-cta:hover { background: #185B8A; }
+.cart-link { display: inline-flex; align-items: center; gap: 0.35rem; }
 main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.5rem; }
 .kicker {
   margin: 0 0 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
@@ -184,15 +193,14 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
   .clip-layout { grid-template-columns: 1fr; gap: 1.25rem; }
 }
 @media (max-width: 768px) {
-  .logo-wordmark { font-size: 0.82rem; letter-spacing: 0.06em; }
-  .header-nav { gap: 0.85rem; }
-  .inquire-link { font-size: 0.75rem; }
-  main { padding-top: calc(var(--header-h) + 1.5rem); }
+  .site-header { height: auto; }
+  .site-header-rail { height: auto; flex-wrap: wrap; padding-top: 0.7rem; padding-bottom: 0.6rem; row-gap: 0.35rem; }
+  .logo-wordmark { font-size: 0.98rem; letter-spacing: 0; }
+  .header-nav { width: 100%; justify-content: flex-start; gap: 1rem; }
+  .inquire-link { font-size: 0.78rem; }
+  main { padding-top: 8rem; }
 }
 </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/site-header.css?v=3" />
 </head>
 <body>
@@ -232,7 +240,7 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
       <p class="kicker">Rights-managed collection</p>
       <h1 class="page-title">Rights-Managed Wildlife Footage</h1>
       <p class="page-lead">License rights-managed wildlife footage from the Indo-Pacific — marine megafauna, predators, and natural-history behavior shot on cinema cameras.</p>
-      <span class="badge">144 clips · Rights Managed</span>
+      <span class="badge">145 clips · Rights Managed</span>
 
       <div class="prose">
         <p>Unlike royalty-free libraries, Indo Pacific Stock licenses wildlife footage under rights-managed terms so usage, territory, and term stay clear for broadcasters and brands.</p>
@@ -492,6 +500,17 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="clip-card-title">Green Turtle Front View Turning In Front Camera</div>
         <div class="clip-card-meta">Komodo · 5K R3D · Rights Managed</div>
         <p class="clip-card-desc">A green turtle, Chelonia mydas, swims towards the camera before turning and swimming away, Komodo National Park, Indonesia, Pacific Ocean</p>
+      </div>
+    </a>
+
+    <a class="clip-card" href="/clip/green-turtle-resting-under-a-coral-ledge-a001-d013-0427sf-v1-0001/">
+      <div class="clip-card-media">
+        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/green-turtle-resting-under-a-coral-ledge-a001-d013-0427sf-v1-0001.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D013_0427SF_V1-0001.mp4"></video>
+      </div>
+      <div class="clip-card-body">
+        <div class="clip-card-title">Green Turtle Resting Under A Coral Ledge</div>
+        <div class="clip-card-meta">Raja Ampat · 5K R3D · Rights Managed</div>
+        <p class="clip-card-desc">A green turtle, Chelonia mydas, rests on the sand beneath a coral ledge, with two shark suckers, Echeneis naucrates, on its shell, Dampier Strait, Raja Ampat, Indonesia, Pacific Ocean</p>
       </div>
     </a>
 
@@ -756,17 +775,6 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="clip-card-title">Mood Shot Whaleshark In Deep Water</div>
         <div class="clip-card-meta">Cenderawasih · 4K R3D · Rights Managed</div>
         <p class="clip-card-desc">Looking down on a whale shark, Rhincodon typus, swimming away from the camera, Cenderawasih Bay, Papua Province, Indonesia, Pacific Ocean</p>
-      </div>
-    </a>
-
-    <a class="clip-card" href="/clip/multiple-whalesharks-swimming-towards-net-with-fish-a003-a153-0410ip-v1-0008/">
-      <div class="clip-card-media">
-        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/multiple-whalesharks-swimming-towards-net-with-fish-a003-a153-0410ip-v1-0008.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-01/main/A003_A153_0410IP_V1-0008.mp4"></video>
-      </div>
-      <div class="clip-card-body">
-        <div class="clip-card-title">Multiple Whalesharks Swimming Towards Net With Fish</div>
-        <div class="clip-card-meta">Cenderawasih · 5K R3D · Rights Managed</div>
-        <p class="clip-card-desc">Following a whale shark, Rhincodon typus, as it swims towards a second whale shark under a bagan, a traditional Indonesian drop net fishing boat, Cenderawasih Bay, Papua Province, Indonesia, Pacific Ocean</p>
       </div>
     </a>
 

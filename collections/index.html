@@ -30,6 +30,9 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Stock Footage Collections", "url": "https://indopacificstock.com/collections/", "isPartOf": {"@type": "WebSite", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com"}, "image": "https://indopacificstock.com/thumbs/bigeye-trevally-hunting-baitfish-a059-d035-0306xk.jpg", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://indopacificstock.com/thumbs/bigeye-trevally-hunting-baitfish-a059-d035-0306xk.jpg"}}
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -61,15 +64,21 @@ body {
 .logo:hover { opacity: 0.88; }
 .logo-icon { width: 1.5rem; height: 1.5rem; display: block; flex-shrink: 0; }
 .logo-wordmark {
-  font-size: 1.25rem; font-weight: 500; line-height: 1; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text); white-space: nowrap;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.02rem; font-weight: 500; line-height: 1; letter-spacing: -0.01em;
+  text-transform: none; color: var(--text); white-space: nowrap;
 }
-.header-nav { display: flex; align-items: center; gap: 1.35rem; }
+.header-nav { display: flex; align-items: center; gap: 1.65rem; }
 .inquire-link {
   font-size: 0.82rem; font-weight: 400; color: var(--text-secondary);
   text-decoration: none; transition: color 0.2s ease;
 }
 .inquire-link:hover, .inquire-link.is-current { color: var(--accent); }
+.inquire-cta, .inquire-cta:hover, .inquire-cta.is-current {
+  padding: 0.48rem 0.85rem; border-radius: 999px; background: #1D6FA8; color: #fff; font-weight: 600;
+}
+.inquire-cta:hover { background: #185B8A; }
+.cart-link { display: inline-flex; align-items: center; gap: 0.35rem; }
 main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.5rem; }
 .kicker {
   margin: 0 0 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
@@ -184,15 +193,14 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
   .clip-layout { grid-template-columns: 1fr; gap: 1.25rem; }
 }
 @media (max-width: 768px) {
-  .logo-wordmark { font-size: 0.82rem; letter-spacing: 0.06em; }
-  .header-nav { gap: 0.85rem; }
-  .inquire-link { font-size: 0.75rem; }
-  main { padding-top: calc(var(--header-h) + 1.5rem); }
+  .site-header { height: auto; }
+  .site-header-rail { height: auto; flex-wrap: wrap; padding-top: 0.7rem; padding-bottom: 0.6rem; row-gap: 0.35rem; }
+  .logo-wordmark { font-size: 0.98rem; letter-spacing: 0; }
+  .header-nav { width: 100%; justify-content: flex-start; gap: 1rem; }
+  .inquire-link { font-size: 0.78rem; }
+  main { padding-top: 8rem; }
 }
 </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/site-header.css?v=3" />
 </head>
 <body>
@@ -237,25 +245,25 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="collection-card-body">
           <h2>Underwater Stock Footage Indonesia</h2>
           <p>License underwater stock footage from Indonesia — Raja Ampat, Komodo National Park, and Cenderawasih Bay. Rights-managed reef and marine wildlife on R3D.</p>
-          <p class="clip-card-meta">529 clips</p>
+          <p class="clip-card-meta">540 clips</p>
         </div>
       </a>
 
       <a class="collection-card" href="/collections/indonesia-stock-footage/">
-        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/blue-hole-batu-rufus-a044-d013-02221b-v1-0008.jpg" alt="Blue Hole Batu Rufus, Raja Ampat" width="640" height="360" loading="lazy">
+        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/blackfin-barracuda-schooling-a008-d034-0308qv-v1-0014.jpg" alt="Blackfin Barracuda Schooling, Raja Ampat" width="640" height="360" loading="lazy">
         <div class="collection-card-body">
           <h2>Indonesia Stock Footage</h2>
           <p>License Indonesia stock footage — underwater, aerial, and cultural cinema from Raja Ampat, Komodo, Cenderawasih Bay, and Sumbawa, rights-managed as R3D.</p>
-          <p class="clip-card-meta">763 clips</p>
+          <p class="clip-card-meta">774 clips</p>
         </div>
       </a>
 
       <a class="collection-card" href="/collections/papua-stock-footage/">
-        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/blackfin-barracuda-schooling-a008-d034-0308qv-v1-0014.jpg" alt="Blackfin Barracuda Schooling, Raja Ampat" width="640" height="360" loading="lazy">
+        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/hawksbill-sea-turtle-eating-on-the-reef-a056-d039-0304sx-v1-0028.jpg" alt="Hawksbill Sea Turtle Eating On The Reef, Raja Ampat" width="640" height="360" loading="lazy">
         <div class="collection-card-body">
           <h2>Papua Stock Footage</h2>
           <p>License Papua stock footage from Indonesia — Raja Ampat underwater cinema and Cenderawasih Bay whale sharks, reefs, and Papuan cultural scenes, as R3D.</p>
-          <p class="clip-card-meta">596 clips</p>
+          <p class="clip-card-meta">607 clips</p>
         </div>
       </a>
 
@@ -264,7 +272,7 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="collection-card-body">
           <h2>Raja Ampat Stock Footage</h2>
           <p>License Raja Ampat underwater stock footage from West Papua, Indonesia — Dampier Strait, Gam Island, and coral triangle reefs, rights-managed as R3D.</p>
-          <p class="clip-card-meta">265 clips</p>
+          <p class="clip-card-meta">276 clips</p>
         </div>
       </a>
 
@@ -273,7 +281,7 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="collection-card-body">
           <h2>Dampier Strait Stock Footage</h2>
           <p>License Dampier Strait stock footage from Raja Ampat, Indonesia — rights-managed reef and marine sequences filmed in West Papua, available as R3D.</p>
-          <p class="clip-card-meta">119 clips</p>
+          <p class="clip-card-meta">130 clips</p>
         </div>
       </a>
 
@@ -287,7 +295,7 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
       </a>
 
       <a class="collection-card" href="/collections/cenderawasih-stock-footage/">
-        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/a-school-of-yellow-scad-split-past-the-camera-a005-a088-041476-v1-0020.jpg" alt="A School Of Yellow Scad Split Past The Camera, Cenderawasih" width="640" height="360" loading="lazy">
+        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/anemone-fish-and-giant-clams-on-reef-a005-a081-0414z0-v1-0004.jpg" alt="Anemone Fish And Giant Clams On Reef, Cenderawasih" width="640" height="360" loading="lazy">
         <div class="collection-card-body">
           <h2>Cenderawasih Bay Stock Footage</h2>
           <p>License Cenderawasih Bay stock footage from Central Papua, Indonesia — whale sharks, reefs, Nabire, and Kwatisore, rights-managed as R3D.</p>
@@ -314,7 +322,7 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
       </a>
 
       <a class="collection-card" href="/collections/komodo-stock-footage/">
-        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/following-green-turtle-from-behind-a032-c145-0918y1-001.jpg" alt="Following Green Turtle From Behind, Komodo" width="640" height="360" loading="lazy">
+        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/acropora-small-fishes-a030-c049-09154f-001.jpg" alt="Acropora Small Fishes, Komodo" width="640" height="360" loading="lazy">
         <div class="collection-card-body">
           <h2>Komodo Stock Footage</h2>
           <p>License Komodo underwater stock footage from Komodo National Park, Indonesia — reefs, reef sharks, turtles, and seahorses, rights-managed as R3D.</p>
@@ -345,7 +353,7 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="collection-card-body">
           <h2>Coral Reef Stock Footage</h2>
           <p>License coral reef stock footage from Indonesia — Raja Ampat, Komodo National Park, and Cenderawasih Bay reefscapes, rights-managed as R3D.</p>
-          <p class="clip-card-meta">358 clips</p>
+          <p class="clip-card-meta">367 clips</p>
         </div>
       </a>
 
@@ -368,11 +376,11 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
       </a>
 
       <a class="collection-card" href="/collections/sea-turtle-stock-footage/">
-        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/hawksbill-sea-turtle-eating-on-the-reef-a056-d039-0304sx-v1-0028.jpg" alt="Hawksbill Sea Turtle Eating On The Reef, Raja Ampat" width="640" height="360" loading="lazy">
+        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/green-turtle-resting-under-a-coral-ledge-a001-d013-0427sf-v1-0001.jpg" alt="Green Turtle Resting Under A Coral Ledge, Raja Ampat" width="640" height="360" loading="lazy">
         <div class="collection-card-body">
           <h2>Sea Turtle Stock Footage</h2>
           <p>License sea turtle stock footage from Indonesia — hawksbill and green turtles in Raja Ampat and Komodo, rights-managed as R3D.</p>
-          <p class="clip-card-meta">17 clips</p>
+          <p class="clip-card-meta">18 clips</p>
         </div>
       </a>
 
@@ -408,7 +416,7 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="collection-card-body">
           <h2>Schooling Fish Stock Footage</h2>
           <p>License schooling fish stock footage from Indonesia — anthias, fusiliers, and reef aggregations in Raja Ampat, Komodo, and Cenderawasih, as R3D.</p>
-          <p class="clip-card-meta">147 clips</p>
+          <p class="clip-card-meta">151 clips</p>
         </div>
       </a>
 
@@ -417,7 +425,7 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="collection-card-body">
           <h2>Anemonefish Stock Footage</h2>
           <p>License clownfish and anemonefish stock footage from Indonesia — Amphiprion on reefs in Raja Ampat and Cenderawasih Bay, as R3D.</p>
-          <p class="clip-card-meta">8 clips</p>
+          <p class="clip-card-meta">10 clips</p>
         </div>
       </a>
 
@@ -435,7 +443,7 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="collection-card-body">
           <h2>Sweetlips Stock Footage</h2>
           <p>License sweetlips stock footage from Indonesia — giant and ribboned sweetlips on reefs in Raja Ampat and Komodo, rights-managed as R3D.</p>
-          <p class="clip-card-meta">14 clips</p>
+          <p class="clip-card-meta">20 clips</p>
         </div>
       </a>
 
@@ -462,16 +470,16 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="collection-card-body">
           <h2>License R3D Footage</h2>
           <p>License cinematic R3D stock footage from Indo Pacific Stock — rights-managed underwater and aerial masters at native camera resolution for documentary and commercial use.</p>
-          <p class="clip-card-meta">763 clips</p>
+          <p class="clip-card-meta">774 clips</p>
         </div>
       </a>
 
       <a class="collection-card" href="/collections/red-raptor-stock-footage/">
-        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/soft-corals-and-fusiliers-a010-d005-030958-v1-0004.jpg" alt="Soft Corals And Fusiliers, Raja Ampat" width="640" height="360" loading="lazy">
+        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/rich-raja-ampat-coral-reef-a010-d026-03090k-v1-0014.jpg" alt="Rich Raja Ampat Coral Reef" width="640" height="360" loading="lazy">
         <div class="collection-card-body">
           <h2>RED Raptor Stock Footage</h2>
           <p>License RED Raptor and R3D stock footage from Indo Pacific Stock — cinema-camera underwater and aerial masters for high-end finishing.</p>
-          <p class="clip-card-meta">763 clips</p>
+          <p class="clip-card-meta">774 clips</p>
         </div>
       </a>
 
@@ -480,21 +488,21 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="collection-card-body">
           <h2>Rights-Managed Wildlife Footage</h2>
           <p>License rights-managed wildlife footage from the Indo-Pacific — marine megafauna, predators, and natural-history behavior shot on cinema cameras.</p>
-          <p class="clip-card-meta">144 clips</p>
+          <p class="clip-card-meta">145 clips</p>
         </div>
       </a>
 
       <a class="collection-card" href="/collections/documentary-b-roll-indo-pacific/">
-        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/giant-trevally-chase-fish-on-the-reef-a010-d029-03094c-v1-0017.jpg" alt="Giant Trevally Chase Fish On The Reef, Raja Ampat" width="640" height="360" loading="lazy">
+        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/chromis-and-two-spot-snappers-on-coral-garden-a044-d039-022290-v1-0027.jpg" alt="Chromis And Two Spot Snappers On Coral Garden, Raja Ampat" width="640" height="360" loading="lazy">
         <div class="collection-card-body">
           <h2>Documentary B-Roll — Indo-Pacific</h2>
           <p>License documentary B-roll from the Indo-Pacific — rights-managed natural history, cultural, and underwater cinema for long-form storytelling.</p>
-          <p class="clip-card-meta">763 clips</p>
+          <p class="clip-card-meta">774 clips</p>
         </div>
       </a>
 
       <a class="collection-card" href="/collections/4k-underwater-stock-footage/">
-        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/anemone-fish-and-giant-clams-on-reef-a005-a081-0414z0-v1-0004.jpg" alt="Anemone Fish And Giant Clams On Reef, Cenderawasih" width="640" height="360" loading="lazy">
+        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/fusilliers-near-acropora-a030-c013-0915ee-001.jpg" alt="Fusilliers Near Acropora, Komodo" width="640" height="360" loading="lazy">
         <div class="collection-card-body">
           <h2>4K Underwater Stock Footage</h2>
           <p>License 4K underwater stock footage from Indonesia — rights-managed reef and marine clips captured as 4K R3D in Raja Ampat, Komodo, and Cenderawasih.</p>
@@ -503,7 +511,7 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
       </a>
 
       <a class="collection-card" href="/collections/8k-underwater-stock-footage/">
-        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/chromis-and-two-spot-snappers-on-coral-garden-a044-d039-022290-v1-0027.jpg" alt="Chromis And Two Spot Snappers On Coral Garden, Raja Ampat" width="640" height="360" loading="lazy">
+        <img class="collection-card-still" src="https://indopacificstock.com/thumbs/blue-hole-batu-rufus-a044-d013-02221b-v1-0008.jpg" alt="Blue Hole Batu Rufus, Raja Ampat" width="640" height="360" loading="lazy">
         <div class="collection-card-body">
           <h2>8K Underwater Stock Footage</h2>
           <p>License 8K underwater stock footage from Indonesia — RED V-Raptor R3D masters from Raja Ampat, Komodo, and Cenderawasih Bay.</p>

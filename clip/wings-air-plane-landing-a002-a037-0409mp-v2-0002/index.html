@@ -26,8 +26,11 @@
   {"@context": "https://schema.org", "@type": "Organization", "@id": "https://indopacificstock.com/#organization", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com", "logo": {"@type": "ImageObject", "url": "https://indopacificstock.com/images/logo.png", "width": 512, "height": 512}, "email": "licensingips@gmail.com"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "VideoObject", "name": "Wings Air Plane Landing", "description": "A Wings Air flight lands at Nabire airport with local traffic driving past in the foreground, Nabire, Central Papua, Indonesia (No Property or Model Release)", "contentUrl": "https://raw.githubusercontent.com/IPFStock/ip-assets-01/main/A002_A037_0409MP_V2-0002.mp4", "uploadDate": "2026-03-01T00:00:00Z", "keywords": ["48 fps", "4k r3d", "air", "air flight lands at", "airport", "cenderawasih", "central", "central papua", "cultural", "cultural scene", "documentations", "driving", "dsmc2", "dsmc2 gemini 5k s35", "editorial", "flight", "foreground", "gemini", "indo-pacific", "indo-pacific cultural documentations editorial scenes", "indonesia", "indonesia no property or model release", "landing", "lands", "local", "model", "nabire", "nabire airport with local traffic driving past in the foreground", "papua", "past"], "author": {"@type": "Organization", "name": "Indo Pacific Stock"}, "publisher": {"@type": "Organization", "@id": "https://indopacificstock.com/#organization", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com", "logo": {"@type": "ImageObject", "url": "https://indopacificstock.com/images/logo.png", "width": 512, "height": 512}}, "isFamilyFriendly": true, "license": "https://indopacificstock.com/license-terms.html", "encodingFormat": "video/r3d", "identifier": "A002_A037_0409MP_V2-0002", "thumbnailUrl": "https://indopacificstock.com/thumbs/wings-air-plane-landing-a002-a037-0409mp-v2-0002.jpg", "duration": "PT16S"}
+  [{"@context": "https://schema.org", "@type": "VideoObject", "name": "Wings Air Plane Landing", "description": "A Wings Air flight lands at Nabire airport with local traffic driving past in the foreground, Nabire, Central Papua, Indonesia (No Property or Model Release)", "contentUrl": "https://raw.githubusercontent.com/IPFStock/ip-assets-01/main/A002_A037_0409MP_V2-0002.mp4", "uploadDate": "2026-03-01T00:00:00Z", "keywords": ["48 fps", "4k r3d", "air", "air flight lands at", "airport", "cenderawasih", "central", "central papua", "cultural", "cultural scene", "documentations", "driving", "dsmc2", "dsmc2 gemini 5k s35", "editorial", "flight", "foreground", "gemini", "indo-pacific", "indo-pacific cultural documentations editorial scenes", "indonesia", "indonesia no property or model release", "landing", "lands", "local", "model", "nabire", "nabire airport with local traffic driving past in the foreground", "papua", "past"], "author": {"@type": "Organization", "name": "Indo Pacific Stock"}, "publisher": {"@type": "Organization", "@id": "https://indopacificstock.com/#organization", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com", "logo": {"@type": "ImageObject", "url": "https://indopacificstock.com/images/logo.png", "width": 512, "height": 512}}, "isFamilyFriendly": true, "license": "https://indopacificstock.com/license-terms.html", "encodingFormat": "video/r3d", "identifier": "A002_A037_0409MP_V2-0002", "thumbnailUrl": "https://indopacificstock.com/thumbs/wings-air-plane-landing-a002-a037-0409mp-v2-0002.jpg", "duration": "PT16S"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indopacificstock.com/"}, {"@type": "ListItem", "position": 2, "name": "Collections", "item": "https://indopacificstock.com/collections/"}, {"@type": "ListItem", "position": 3, "name": "Wings Air Plane Landing", "item": "https://indopacificstock.com/clip/wings-air-plane-landing-a002-a037-0409mp-v2-0002/"}]}]
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -59,15 +62,21 @@ body {
 .logo:hover { opacity: 0.88; }
 .logo-icon { width: 1.5rem; height: 1.5rem; display: block; flex-shrink: 0; }
 .logo-wordmark {
-  font-size: 1.25rem; font-weight: 500; line-height: 1; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text); white-space: nowrap;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.02rem; font-weight: 500; line-height: 1; letter-spacing: -0.01em;
+  text-transform: none; color: var(--text); white-space: nowrap;
 }
-.header-nav { display: flex; align-items: center; gap: 1.35rem; }
+.header-nav { display: flex; align-items: center; gap: 1.65rem; }
 .inquire-link {
   font-size: 0.82rem; font-weight: 400; color: var(--text-secondary);
   text-decoration: none; transition: color 0.2s ease;
 }
 .inquire-link:hover, .inquire-link.is-current { color: var(--accent); }
+.inquire-cta, .inquire-cta:hover, .inquire-cta.is-current {
+  padding: 0.48rem 0.85rem; border-radius: 999px; background: #1D6FA8; color: #fff; font-weight: 600;
+}
+.inquire-cta:hover { background: #185B8A; }
+.cart-link { display: inline-flex; align-items: center; gap: 0.35rem; }
 main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.5rem; }
 .kicker {
   margin: 0 0 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
@@ -182,19 +191,15 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
   .clip-layout { grid-template-columns: 1fr; gap: 1.25rem; }
 }
 @media (max-width: 768px) {
-  .logo-wordmark { font-size: 0.82rem; letter-spacing: 0.06em; }
-  .header-nav { gap: 0.85rem; }
-  .inquire-link { font-size: 0.75rem; }
-  main { padding-top: calc(var(--header-h) + 1.5rem); }
+  .site-header { height: auto; }
+  .site-header-rail { height: auto; flex-wrap: wrap; padding-top: 0.7rem; padding-bottom: 0.6rem; row-gap: 0.35rem; }
+  .logo-wordmark { font-size: 0.98rem; letter-spacing: 0; }
+  .header-nav { width: 100%; justify-content: flex-start; gap: 1rem; }
+  .inquire-link { font-size: 0.78rem; }
+  main { padding-top: 8rem; }
 }
 </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/site-header.css?v=3" />
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indopacificstock.com/"}, {"@type": "ListItem", "position": 2, "name": "Collections", "item": "https://indopacificstock.com/collections/"}, {"@type": "ListItem", "position": 3, "name": "Wings Air Plane Landing", "item": "https://indopacificstock.com/clip/wings-air-plane-landing-a002-a037-0409mp-v2-0002/"}]}
-  </script>
 </head>
 <body>
 

@@ -356,6 +356,12 @@ const TAXON_BY_LATIN = {
     family: 'Pomacentridae (Damselfish)',
     latinName: 'Amphiprion ocellaris',
   },
+  'amphiprion biaculeatus': {
+    category: BROAD_TAXA.REEF_FISH,
+    species: 'Spinecheek Anemonefish',
+    family: 'Pomacentridae (Damselfish)',
+    latinName: 'Amphiprion biaculeatus',
+  },
   'caesio cuning': {
     category: BROAD_TAXA.BENTHIC_SCHOOLING,
     species: 'Yellowtail Fusilier',

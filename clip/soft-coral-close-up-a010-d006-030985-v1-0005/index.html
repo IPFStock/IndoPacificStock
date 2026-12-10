@@ -26,8 +26,11 @@
   {"@context": "https://schema.org", "@type": "Organization", "@id": "https://indopacificstock.com/#organization", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com", "logo": {"@type": "ImageObject", "url": "https://indopacificstock.com/images/logo.png", "width": 512, "height": 512}, "email": "licensingips@gmail.com"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "VideoObject", "name": "Soft Coral Close Up", "description": "Pink soft corals, Dendronephthya sp., Raja Ampat, South West Papua, Indonesia, Pacific Ocean", "contentUrl": "https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D006_030985_V1-0005.mp4", "uploadDate": "2026-03-01T00:00:00Z", "keywords": ["23.976 fps", "8k r3d", "8k red raw", "ampat", "close", "coral", "corals", "dendronephthya", "dendronephthya sp", "habitats", "indonesia", "marine", "marine habitats sponges corals", "ocean", "pacific", "pacific ocean", "papua", "pink", "pink soft corals", "r3d", "raja", "raja ampat", "raw", "red", "soft", "soft coral", "soft coral close up", "south", "south west papua", "sponges"], "author": {"@type": "Organization", "name": "Indo Pacific Stock"}, "publisher": {"@type": "Organization", "@id": "https://indopacificstock.com/#organization", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com", "logo": {"@type": "ImageObject", "url": "https://indopacificstock.com/images/logo.png", "width": 512, "height": 512}}, "isFamilyFriendly": true, "license": "https://indopacificstock.com/license-terms.html", "encodingFormat": "video/r3d", "identifier": "A010_D006_030985_V1-0005", "thumbnailUrl": "https://indopacificstock.com/thumbs/soft-coral-close-up-a010-d006-030985-v1-0005.jpg", "duration": "PT12S"}
+  [{"@context": "https://schema.org", "@type": "VideoObject", "name": "Soft Coral Close Up", "description": "Pink soft corals, Dendronephthya sp., Raja Ampat, South West Papua, Indonesia, Pacific Ocean", "contentUrl": "https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D006_030985_V1-0005.mp4", "uploadDate": "2026-03-01T00:00:00Z", "keywords": ["23.976 fps", "8k r3d", "8k red raw", "ampat", "close", "coral", "corals", "dendronephthya", "dendronephthya sp", "habitats", "indonesia", "marine", "marine habitats sponges corals", "ocean", "pacific", "pacific ocean", "papua", "pink", "pink soft corals", "r3d", "raja", "raja ampat", "raw", "red", "soft", "soft coral", "soft coral close up", "south", "south west papua", "sponges"], "author": {"@type": "Organization", "name": "Indo Pacific Stock"}, "publisher": {"@type": "Organization", "@id": "https://indopacificstock.com/#organization", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com", "logo": {"@type": "ImageObject", "url": "https://indopacificstock.com/images/logo.png", "width": 512, "height": 512}}, "isFamilyFriendly": true, "license": "https://indopacificstock.com/license-terms.html", "encodingFormat": "video/r3d", "identifier": "A010_D006_030985_V1-0005", "thumbnailUrl": "https://indopacificstock.com/thumbs/soft-coral-close-up-a010-d006-030985-v1-0005.jpg", "duration": "PT12S"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indopacificstock.com/"}, {"@type": "ListItem", "position": 2, "name": "Collections", "item": "https://indopacificstock.com/collections/"}, {"@type": "ListItem", "position": 3, "name": "Soft Coral Close Up", "item": "https://indopacificstock.com/clip/soft-coral-close-up-a010-d006-030985-v1-0005/"}]}]
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -59,15 +62,21 @@ body {
 .logo:hover { opacity: 0.88; }
 .logo-icon { width: 1.5rem; height: 1.5rem; display: block; flex-shrink: 0; }
 .logo-wordmark {
-  font-size: 1.25rem; font-weight: 500; line-height: 1; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text); white-space: nowrap;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.02rem; font-weight: 500; line-height: 1; letter-spacing: -0.01em;
+  text-transform: none; color: var(--text); white-space: nowrap;
 }
-.header-nav { display: flex; align-items: center; gap: 1.35rem; }
+.header-nav { display: flex; align-items: center; gap: 1.65rem; }
 .inquire-link {
   font-size: 0.82rem; font-weight: 400; color: var(--text-secondary);
   text-decoration: none; transition: color 0.2s ease;
 }
 .inquire-link:hover, .inquire-link.is-current { color: var(--accent); }
+.inquire-cta, .inquire-cta:hover, .inquire-cta.is-current {
+  padding: 0.48rem 0.85rem; border-radius: 999px; background: #1D6FA8; color: #fff; font-weight: 600;
+}
+.inquire-cta:hover { background: #185B8A; }
+.cart-link { display: inline-flex; align-items: center; gap: 0.35rem; }
 main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.5rem; }
 .kicker {
   margin: 0 0 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
@@ -182,19 +191,15 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
   .clip-layout { grid-template-columns: 1fr; gap: 1.25rem; }
 }
 @media (max-width: 768px) {
-  .logo-wordmark { font-size: 0.82rem; letter-spacing: 0.06em; }
-  .header-nav { gap: 0.85rem; }
-  .inquire-link { font-size: 0.75rem; }
-  main { padding-top: calc(var(--header-h) + 1.5rem); }
+  .site-header { height: auto; }
+  .site-header-rail { height: auto; flex-wrap: wrap; padding-top: 0.7rem; padding-bottom: 0.6rem; row-gap: 0.35rem; }
+  .logo-wordmark { font-size: 0.98rem; letter-spacing: 0; }
+  .header-nav { width: 100%; justify-content: flex-start; gap: 1rem; }
+  .inquire-link { font-size: 0.78rem; }
+  main { padding-top: 8rem; }
 }
 </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/site-header.css?v=3" />
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indopacificstock.com/"}, {"@type": "ListItem", "position": 2, "name": "Collections", "item": "https://indopacificstock.com/collections/"}, {"@type": "ListItem", "position": 3, "name": "Soft Coral Close Up", "item": "https://indopacificstock.com/clip/soft-coral-close-up-a010-d006-030985-v1-0005/"}]}
-  </script>
 </head>
 <body>
 
@@ -275,6 +280,39 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
       </div>
     </a>
 
+    <a class="clip-card" href="/clip/rich-raja-ampat-coral-reef-a010-d026-03090k-v1-0014/">
+      <div class="clip-card-media">
+        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/rich-raja-ampat-coral-reef-a010-d026-03090k-v1-0014.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D026_03090K_V1-0014.mp4"></video>
+      </div>
+      <div class="clip-card-body">
+        <div class="clip-card-title">Rich Raja Ampat Coral Reef</div>
+        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
+        <p class="clip-card-desc">Healthy soft coral reef, including Dendronephthya sp., with a variety of corals and fish, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
+      </div>
+    </a>
+
+    <a class="clip-card" href="/clip/small-red-seafan-a010-d003-030936-v1-0003/">
+      <div class="clip-card-media">
+        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/small-red-seafan-a010-d003-030936-v1-0003.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D003_030936_V1-0003.mp4"></video>
+      </div>
+      <div class="clip-card-body">
+        <div class="clip-card-title">Small Red Seafan</div>
+        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
+        <p class="clip-card-desc">Small red soft coral, Dendronephthya sp., Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
+      </div>
+    </a>
+
+    <a class="clip-card" href="/clip/soft-coral-bommie-a010-d028-0309pv-v1-0016/">
+      <div class="clip-card-media">
+        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/soft-coral-bommie-a010-d028-0309pv-v1-0016.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D028_0309PV_V1-0016.mp4"></video>
+      </div>
+      <div class="clip-card-body">
+        <div class="clip-card-title">Soft Coral Bommie</div>
+        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
+        <p class="clip-card-desc">Colourful soft coral bommie, Dendronephthya sp., with small schooling fish, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
+      </div>
+    </a>
+
     <a class="clip-card" href="/clip/soft-corals-and-fusiliers-a010-d005-030958-v1-0004/">
       <div class="clip-card-media">
         <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/soft-corals-and-fusiliers-a010-d005-030958-v1-0004.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D005_030958_V1-0004.mp4"></video>
@@ -286,47 +324,14 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
       </div>
     </a>
 
-    <a class="clip-card" href="/clip/a-field-of-broken-cabbage-coral-a056-d034-0304td-v1-0022/">
+    <a class="clip-card" href="/clip/soft-corals-and-seafans-a010-d021-0309n7-v1-0010/">
       <div class="clip-card-media">
-        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/a-field-of-broken-cabbage-coral-a056-d034-0304td-v1-0022.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A056_D034_0304TD_V1-0022.mp4"></video>
+        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/soft-corals-and-seafans-a010-d021-0309n7-v1-0010.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D021_0309N7_V1-0010.mp4"></video>
       </div>
       <div class="clip-card-body">
-        <div class="clip-card-title">A Field Of Broken Cabbage Coral</div>
+        <div class="clip-card-title">Soft Corals And Seafans</div>
         <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
-        <p class="clip-card-desc">A field of broken cabbage coral, Sinularia sp., possibly from wave damage, Dampier Strait, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
-      </div>
-    </a>
-
-    <a class="clip-card" href="/clip/a-variety-of-tropical-fish-swimming-over-lettuce-coral-a007-d031-0308e1/">
-      <div class="clip-card-media">
-        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/a-variety-of-tropical-fish-swimming-over-lettuce-coral-a007-d031-0308e1.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A007_D031_0308E1.mp4"></video>
-      </div>
-      <div class="clip-card-body">
-        <div class="clip-card-title">A Variety Of Tropical Fish Swimming Over Lettuce Coral</div>
-        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
-        <p class="clip-card-desc">Forward push over lettuce or scroll coral, Turbinaria sp., Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
-      </div>
-    </a>
-
-    <a class="clip-card" href="/clip/barrel-sponge-and-leather-corals-a044-d020-0222fw-v1-0013/">
-      <div class="clip-card-media">
-        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/barrel-sponge-and-leather-corals-a044-d020-0222fw-v1-0013.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A044_D020_0222FW_V1-0013.mp4"></video>
-      </div>
-      <div class="clip-card-body">
-        <div class="clip-card-title">Barrel Sponge And Leather Corals</div>
-        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
-        <p class="clip-card-desc">Giant barrel sponge, Xestospongia testudinaria, and a variety of leather corals, in the shallow waters of Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
-      </div>
-    </a>
-
-    <a class="clip-card" href="/clip/beautiful-sunrays-streaming-through-mangroves-on-to-shallow-coral-a059-d043-030687/">
-      <div class="clip-card-media">
-        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/beautiful-sunrays-streaming-through-mangroves-on-to-shallow-coral-a059-d043-030687.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A059_D043_030687.mp4"></video>
-      </div>
-      <div class="clip-card-body">
-        <div class="clip-card-title">Beautiful Sunrays Streaming Through Mangroves On To Shallow Coral</div>
-        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
-        <p class="clip-card-desc">Beautiful sunlight streaming through the shallow waters in the blue water mangrove system of Gam Island, Dampier Strait, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
+        <p class="clip-card-desc">Soft corals, Dendronephthya sp., and gorgonian seafans, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
       </div>
     </a>
 

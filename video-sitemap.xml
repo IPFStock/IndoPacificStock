@@ -48,7 +48,7 @@
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/a-giant-trevally-watches-fusiliers-a010-d040-0309tr-v1-0022.jpg</video:thumbnail_loc>
       <video:title>A Giant Trevally Watches Fusiliers</video:title>
-      <video:description>Schools of small fusiliers stream past while giant trevally, Caranx ignobilis, watch, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
+      <video:description>A giant trevally, Caranx ignobilis, watches schools of yellowtail fusiliers, Caesio cuning, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D040_0309TR_V1-0022.mp4</video:content_loc>
       <video:duration>14</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
@@ -1528,6 +1528,20 @@
     </video:video>
   </url>
   <url>
+    <loc>https://indopacificstock.com/clip/close-up-of-sweetlips-under-sawandarek-jetty-a001-d047-0427qv-v1-0005/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://indopacificstock.com/thumbs/close-up-of-sweetlips-under-sawandarek-jetty-a001-d047-0427qv-v1-0005.jpg</video:thumbnail_loc>
+      <video:title>Close Up Of Sweetlips Under Sawandarek Jetty</video:title>
+      <video:description>Several species of sweetlips including Ribboned Sweetlips, Plectorhinchus polytaenia, yellow banded sweetlips, Plectorhinchus lineatus, and yellow lined sweetlips, Plectorhinchus chrysotaenia, among the pillars of Sawandarek jetty, Dampier Strait, Raja Ampat, Indonesia, Pacific Ocean</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D047_0427QV_V1-0005.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
     <loc>https://indopacificstock.com/clip/close-up-of-whale-shark-in-net-a004-a079-041265-v2-0007/</loc>
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/close-up-of-whale-shark-in-net-a004-a079-041265-v2-0007.jpg</video:thumbnail_loc>
@@ -1619,6 +1633,20 @@
       <video:description>Papuan lady knitting a yellow and black handmade bag to sell in the market, Nabire, Central Papua, Indonesia (No Model Release)</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-01/main/A003_A026_0408IG_V1-0003.mp4</video:content_loc>
       <video:duration>9</video:duration>
+      <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://indopacificstock.com/clip/close-view-of-spinecheek-clownfish-in-an-anemone-a001-d068-04274o-v1-0009/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://indopacificstock.com/thumbs/close-view-of-spinecheek-clownfish-in-an-anemone-a001-d068-04274o-v1-0009.jpg</video:thumbnail_loc>
+      <video:title>Close View Of Spinecheek Clownfish In An Anemone</video:title>
+      <video:description>A pair of spinecheek anemonefish, Amphiprion biaculeatus, in a bleaching bubble tipped anemone, Entacmaea quadricolor, nestled into a coral, Dampier Strait,  Raja Ampat, Indonesia, Pacific Ocean</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D068_04274O_V1-0009.mp4</video:content_loc>
+      <video:duration>15</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
@@ -1742,7 +1770,7 @@
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/colourful-soft-corals-and-tropical-fish-a010-d001-030936-v1-0001.jpg</video:thumbnail_loc>
       <video:title>Colourful Soft Corals And Tropical Fish</video:title>
-      <video:description>Colourful soft corals and schools of tropical fish, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
+      <video:description>A purple sea whip, Ellisella sp., a red soft coral, Dendronephthya sp., and schools of tropical fish, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D001_030936_V1-0001.mp4</video:content_loc>
       <video:duration>17</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
@@ -2764,7 +2792,7 @@
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/fusiliers-swimming-over-hard-and-soft-corals-a010-d045-0309zg-v1-0024.jpg</video:thumbnail_loc>
       <video:title>Fusiliers Swimming Over Hard And Soft Corals</video:title>
-      <video:description>Clouds of fusiliers swim above hard and soft corals, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
+      <video:description>Clouds of fusiliers swim above hard corals and soft corals, Dendronephthya sp., Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D045_0309ZG_V1-0024.mp4</video:content_loc>
       <video:duration>17</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
@@ -3254,7 +3282,7 @@
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/green-coloured-soft-corals-a010-d044-0309dw-v1-0023.jpg</video:thumbnail_loc>
       <video:title>Green Coloured Soft Corals</video:title>
-      <video:description>Green coloured soft corals in the Misool area of Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
+      <video:description>Green leather corals, Sinularia sp., in the Misool area of Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D044_0309DW_V1-0023.mp4</video:content_loc>
       <video:duration>9</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
@@ -3271,6 +3299,20 @@
       <video:description>A green turtle, Chelonia mydas, swims towards the camera before turning and swimming away, Komodo National Park, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-01/main/A032_C147_0918U3.mp4</video:content_loc>
       <video:duration>39</video:duration>
+      <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://indopacificstock.com/clip/green-turtle-resting-under-a-coral-ledge-a001-d013-0427sf-v1-0001/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://indopacificstock.com/thumbs/green-turtle-resting-under-a-coral-ledge-a001-d013-0427sf-v1-0001.jpg</video:thumbnail_loc>
+      <video:title>Green Turtle Resting Under A Coral Ledge</video:title>
+      <video:description>A green turtle, Chelonia mydas, rests on the sand beneath a coral ledge, with two shark suckers, Echeneis naucrates, on its shell, Dampier Strait, Raja Ampat, Indonesia, Pacific Ocean</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D013_0427SF_V1-0001.mp4</video:content_loc>
+      <video:duration>15</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
@@ -5154,6 +5196,20 @@
     </video:video>
   </url>
   <url>
+    <loc>https://indopacificstock.com/clip/napolean-wrasse-cleaning-a001-d075-0427nv-v1-0010/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://indopacificstock.com/thumbs/napolean-wrasse-cleaning-a001-d075-0427nv-v1-0010.jpg</video:thumbnail_loc>
+      <video:title>Napolean Wrasse Cleaning</video:title>
+      <video:description>A large Napoleon or humpback wrasse, Cheilinus undulatus, remains still as it is being cleaned of parasites on a shallow reef, Dampier Strait, Raja Ampat, Indonesia, Pacific Ocean</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D075_0427NV_V1-0010.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
     <loc>https://indopacificstock.com/clip/napoleon-wrasse-and-a-giant-trevally-a010-d036-0309ae-v1-0021/</loc>
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/napoleon-wrasse-and-a-giant-trevally-a010-d036-0309ae-v1-0021.jpg</video:thumbnail_loc>
@@ -6922,7 +6978,7 @@
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/rich-raja-ampat-coral-reef-a010-d026-03090k-v1-0014.jpg</video:thumbnail_loc>
       <video:title>Rich Raja Ampat Coral Reef</video:title>
-      <video:description>Healthy soft coral reef with a variety of corals and fish, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
+      <video:description>Healthy soft coral reef, including Dendronephthya sp., with a variety of corals and fish, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D026_03090K_V1-0014.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
@@ -7051,6 +7107,20 @@
       <video:description>Panning from right to left across a school of blue streak fusiliers, Pterocaesio tile, Komodo National Park, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-01/main/A030_C016_09154R.mp4</video:content_loc>
       <video:duration>11</video:duration>
+      <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://indopacificstock.com/clip/school-of-snappers-over-a-shallow-reef-a001-d023-0427yh-v1-0002/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://indopacificstock.com/thumbs/school-of-snappers-over-a-shallow-reef-a001-d023-0427yh-v1-0002.jpg</video:thumbnail_loc>
+      <video:title>School Of Snappers Over A Shallow Reef</video:title>
+      <video:description>A small school of yellow banded sweetlips, Plectorhinchus lineatus, swims over a shallow rubble reef, Dampier Strait, Raja Ampat, Indonesia, Pacific Ocean</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D023_0427YH_V1-0002.mp4</video:content_loc>
+      <video:duration>15</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
@@ -7212,6 +7282,20 @@
     </video:video>
   </url>
   <url>
+    <loc>https://indopacificstock.com/clip/sea-fan-and-plate-corals-on-a-reef-slope-a001-d094-0427l6-v1-0011/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://indopacificstock.com/thumbs/sea-fan-and-plate-corals-on-a-reef-slope-a001-d094-0427l6-v1-0011.jpg</video:thumbnail_loc>
+      <video:title>Sea Fan And Plate Corals On A Reef Slope</video:title>
+      <video:description>A sea fan and plate corals cover a reef slopel in blue water with a variety of damselfish and anthias in the water column, Dampier Strait, Raja Ampat, Indonesia, Pacific Ocean</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D094_0427L6_V1-0011.mp4</video:content_loc>
+      <video:duration>14</video:duration>
+      <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
     <loc>https://indopacificstock.com/clip/sea-fan-and-swim-through-a044-d014-0222sb-v1-0009/</loc>
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/sea-fan-and-swim-through-a044-d014-0222sb-v1-0009.jpg</video:thumbnail_loc>
@@ -7244,7 +7328,7 @@
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/sea-whips-and-black-coral-in-the-shallows-a010-d002-0309nz-v1-0002.jpg</video:thumbnail_loc>
       <video:title>Sea Whips And Black Coral In The Shallows</video:title>
-      <video:description>Red sea whips and black coral in the shallows, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
+      <video:description>Red sea whips, Ellisella sp., and black coral in the shallows, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D002_0309NZ_V1-0002.mp4</video:content_loc>
       <video:duration>11</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
@@ -7818,7 +7902,7 @@
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/small-red-seafan-a010-d003-030936-v1-0003.jpg</video:thumbnail_loc>
       <video:title>Small Red Seafan</video:title>
-      <video:description>Small red seafan, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
+      <video:description>Small red soft coral, Dendronephthya sp., Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D003_030936_V1-0003.mp4</video:content_loc>
       <video:duration>7</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
@@ -7916,7 +8000,7 @@
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/soft-coral-bommie-a010-d028-0309pv-v1-0016.jpg</video:thumbnail_loc>
       <video:title>Soft Coral Bommie</video:title>
-      <video:description>Colourful soft coral reef with small schooling fish, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
+      <video:description>Colourful soft coral bommie, Dendronephthya sp., with small schooling fish, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D028_0309PV_V1-0016.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
@@ -7944,7 +8028,7 @@
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/soft-coral-reef-and-schooling-fusiliers-a010-d025-0309e4-v1-0013.jpg</video:thumbnail_loc>
       <video:title>Soft Coral Reef And Schooling Fusiliers</video:title>
-      <video:description>Soft coral reef and schooling fusiliers, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
+      <video:description>Soft corals, Dendronephthya sp., and schooling fusiliers, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D025_0309E4_V1-0013.mp4</video:content_loc>
       <video:duration>12</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
@@ -8000,7 +8084,7 @@
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/soft-corals-and-seafans-a010-d021-0309n7-v1-0010.jpg</video:thumbnail_loc>
       <video:title>Soft Corals And Seafans</video:title>
-      <video:description>Soft corals and seafans, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
+      <video:description>Soft corals, Dendronephthya sp., and gorgonian seafans, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D021_0309N7_V1-0010.mp4</video:content_loc>
       <video:duration>8</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
@@ -8129,6 +8213,20 @@
       <video:description>Sunset over the waters of Komodo National Park, with a speedboat crossing in front of a traditional phinisi boat, Komodo National Park, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-01/main/A033_C111_0919KW.mp4</video:content_loc>
       <video:duration>12</video:duration>
+      <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://indopacificstock.com/clip/spinecheek-anemonefish-bubbletip-anemone-a001-d067-0427pk-v1-0008/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://indopacificstock.com/thumbs/spinecheek-anemonefish-bubbletip-anemone-a001-d067-0427pk-v1-0008.jpg</video:thumbnail_loc>
+      <video:title>Spinecheek Anemonefish Bubbletip Anemone</video:title>
+      <video:description>Spinecheek anemonefish, Amphiprion biaculeatus, in a bleaching bubble tipped anemone, Entacmaea quadricolor, nestled into the coral bed, Dampier Strait,  Raja Ampat, Indonesia, Pacific Ocean</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D067_0427PK_V1-0008.mp4</video:content_loc>
+      <video:duration>14</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
@@ -8444,6 +8542,34 @@
     </video:video>
   </url>
   <url>
+    <loc>https://indopacificstock.com/clip/sweetlips-trevally-sawandarek-jetty-a001-d048-0427ht-v1-0006/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://indopacificstock.com/thumbs/sweetlips-trevally-sawandarek-jetty-a001-d048-0427ht-v1-0006.jpg</video:thumbnail_loc>
+      <video:title>Sweetlips Trevally Sawandarek Jetty</video:title>
+      <video:description>Big eye trevally, Caranx sexfasciatus, yellow banded sweetlips, Plectorhinchus lineatus, and Onespot Snapper, Lutjanus monostigma, swimming around the pillars of Sawandarek jetty, Dampier Strait, Raja Ampat, Indonesia, Pacific Ocean</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D048_0427HT_V1-0006.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://indopacificstock.com/clip/sweetlips-under-sawandarek-jetty-a001-d046-04276p-v1-0003/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://indopacificstock.com/thumbs/sweetlips-under-sawandarek-jetty-a001-d046-04276p-v1-0003.jpg</video:thumbnail_loc>
+      <video:title>Sweetlips Under Sawandarek Jetty</video:title>
+      <video:description>Big eye trevally, Caranx sexfasciatus, yellow banded sweetlips, Plectorhinchus lineatus, and Onespot Snapper, Lutjanus monostigma, school among the pillars of Sawandarek jetty, Dampier Strait, Raja Ampat, Indonesia, Pacific Ocean</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D046_04276P_V1-0003.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
     <loc>https://indopacificstock.com/clip/swimming-archer-fish-at-surface-a059-d026-0306ob/</loc>
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/swimming-archer-fish-at-surface-a059-d026-0306ob.jpg</video:thumbnail_loc>
@@ -8591,6 +8717,20 @@
       <video:description>Three whale sharks, Rhincodon typus, feeding under a bagan, Cenderawasih Bay, Central Papua, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-01/main/A003_A153_0410IP_V1-0009.mp4</video:content_loc>
       <video:duration>21</video:duration>
+      <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://indopacificstock.com/clip/tight-school-of-sweetlips-sawandarek-jetty-a001-d049-0427f7-v1-0007/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://indopacificstock.com/thumbs/tight-school-of-sweetlips-sawandarek-jetty-a001-d049-0427f7-v1-0007.jpg</video:thumbnail_loc>
+      <video:title>Tight School Of Sweetlips Sawandarek Jetty</video:title>
+      <video:description>Yellow banded sweetlips, Plectorhinchus lineatus, Onespot Snappers, Lutjanus monostigma and big eye trevally, Caranx sexfasciatus, swimming around the pillars of Sawandarek jetty, Dampier Strait, Raja Ampat, Indonesia, Pacific Ocean</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D049_0427F7_V1-0007.mp4</video:content_loc>
+      <video:duration>15</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
@@ -10250,6 +10390,20 @@
     </video:video>
   </url>
   <url>
+    <loc>https://indopacificstock.com/clip/wide-view-of-sweetlips-under-sawandarek-jetty-a001-d047-0427qv-v1-0004/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://indopacificstock.com/thumbs/wide-view-of-sweetlips-under-sawandarek-jetty-a001-d047-0427qv-v1-0004.jpg</video:thumbnail_loc>
+      <video:title>Wide View Of Sweetlips Under Sawandarek Jetty</video:title>
+      <video:description>A wide view of yellow banded sweetlips, Plectorhinchus lineatus, and Indo-Pacific sergeants, Abudefduf vaigiensis, schooling among the pillars of Sawandarek jetty, Dampier Strait, Raja Ampat, Indonesia, Pacific Ocean</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D047_0427QV_V1-0004.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
     <loc>https://indopacificstock.com/clip/wide-view-of-young-papuan-boys-and-girls-doing-traditional-dance-a005-a042-0412mf-v1-0035/</loc>
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/wide-view-of-young-papuan-boys-and-girls-doing-traditional-dance-a005-a042-0412mf-v1-0035.jpg</video:thumbnail_loc>
@@ -10268,7 +10422,7 @@
     <video:video>
       <video:thumbnail_loc>https://indopacificstock.com/thumbs/wider-soft-corals-and-seafans-a010-d021-0309n7-v1-0011.jpg</video:thumbnail_loc>
       <video:title>Wider Soft Corals And Seafans</video:title>
-      <video:description>Seafans and soft corals wider, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
+      <video:description>Wider view of gorgonian seafans and soft corals, Dendronephthya sp., Raja Ampat, South West Papua, Indonesia, Pacific Ocean</video:description>
       <video:content_loc>https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D021_0309N7_V1-0011.mp4</video:content_loc>
       <video:duration>11</video:duration>
       <video:publication_date>2026-03-01T00:00:00+00:00</video:publication_date>

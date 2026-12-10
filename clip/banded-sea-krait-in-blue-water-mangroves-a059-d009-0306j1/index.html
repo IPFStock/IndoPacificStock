@@ -26,8 +26,11 @@
   {"@context": "https://schema.org", "@type": "Organization", "@id": "https://indopacificstock.com/#organization", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com", "logo": {"@type": "ImageObject", "url": "https://indopacificstock.com/images/logo.png", "width": 512, "height": 512}, "email": "licensingips@gmail.com"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "VideoObject", "name": "Banded Sea Krait In Blue Water Mangroves", "description": "A banded sea krait, Laticauda colubrina, swims over a shallow hard coral in the shelter of the blue water mangrove system of Gam Island, Dampier Strait, Raja Ampat, South West Papua, Indonesia, Pacific Ocean", "contentUrl": "https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A059_D009_0306J1.mp4", "uploadDate": "2026-03-01T00:00:00Z", "keywords": ["23.976 fps", "8k r3d", "8k red raw", "ampat", "banded", "banded sea krait", "banded sea krait in blue water mangroves", "blue", "colubrina", "coral", "dampier", "dampier strait", "gam", "hard", "indonesia", "island", "krait", "laticauda", "laticauda colubrina", "mammals", "mangrove", "mangroves", "marine", "marine megafauna reptiles ocean mammals", "megafauna", "ocean", "pacific", "pacific ocean", "papua", "r3d"], "author": {"@type": "Organization", "name": "Indo Pacific Stock"}, "publisher": {"@type": "Organization", "@id": "https://indopacificstock.com/#organization", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com", "logo": {"@type": "ImageObject", "url": "https://indopacificstock.com/images/logo.png", "width": 512, "height": 512}}, "isFamilyFriendly": true, "license": "https://indopacificstock.com/license-terms.html", "encodingFormat": "video/r3d", "identifier": "A059_D009_0306J1", "thumbnailUrl": "https://indopacificstock.com/thumbs/banded-sea-krait-in-blue-water-mangroves-a059-d009-0306j1.jpg", "duration": "PT28S"}
+  [{"@context": "https://schema.org", "@type": "VideoObject", "name": "Banded Sea Krait In Blue Water Mangroves", "description": "A banded sea krait, Laticauda colubrina, swims over a shallow hard coral in the shelter of the blue water mangrove system of Gam Island, Dampier Strait, Raja Ampat, South West Papua, Indonesia, Pacific Ocean", "contentUrl": "https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A059_D009_0306J1.mp4", "uploadDate": "2026-03-01T00:00:00Z", "keywords": ["23.976 fps", "8k r3d", "8k red raw", "ampat", "banded", "banded sea krait", "banded sea krait in blue water mangroves", "blue", "colubrina", "coral", "dampier", "dampier strait", "gam", "hard", "indonesia", "island", "krait", "laticauda", "laticauda colubrina", "mammals", "mangrove", "mangroves", "marine", "marine megafauna reptiles ocean mammals", "megafauna", "ocean", "pacific", "pacific ocean", "papua", "r3d"], "author": {"@type": "Organization", "name": "Indo Pacific Stock"}, "publisher": {"@type": "Organization", "@id": "https://indopacificstock.com/#organization", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com", "logo": {"@type": "ImageObject", "url": "https://indopacificstock.com/images/logo.png", "width": 512, "height": 512}}, "isFamilyFriendly": true, "license": "https://indopacificstock.com/license-terms.html", "encodingFormat": "video/r3d", "identifier": "A059_D009_0306J1", "thumbnailUrl": "https://indopacificstock.com/thumbs/banded-sea-krait-in-blue-water-mangroves-a059-d009-0306j1.jpg", "duration": "PT28S"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indopacificstock.com/"}, {"@type": "ListItem", "position": 2, "name": "Collections", "item": "https://indopacificstock.com/collections/"}, {"@type": "ListItem", "position": 3, "name": "Banded Sea Krait In Blue Water Mangroves", "item": "https://indopacificstock.com/clip/banded-sea-krait-in-blue-water-mangroves-a059-d009-0306j1/"}]}]
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -59,15 +62,21 @@ body {
 .logo:hover { opacity: 0.88; }
 .logo-icon { width: 1.5rem; height: 1.5rem; display: block; flex-shrink: 0; }
 .logo-wordmark {
-  font-size: 1.25rem; font-weight: 500; line-height: 1; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text); white-space: nowrap;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.02rem; font-weight: 500; line-height: 1; letter-spacing: -0.01em;
+  text-transform: none; color: var(--text); white-space: nowrap;
 }
-.header-nav { display: flex; align-items: center; gap: 1.35rem; }
+.header-nav { display: flex; align-items: center; gap: 1.65rem; }
 .inquire-link {
   font-size: 0.82rem; font-weight: 400; color: var(--text-secondary);
   text-decoration: none; transition: color 0.2s ease;
 }
 .inquire-link:hover, .inquire-link.is-current { color: var(--accent); }
+.inquire-cta, .inquire-cta:hover, .inquire-cta.is-current {
+  padding: 0.48rem 0.85rem; border-radius: 999px; background: #1D6FA8; color: #fff; font-weight: 600;
+}
+.inquire-cta:hover { background: #185B8A; }
+.cart-link { display: inline-flex; align-items: center; gap: 0.35rem; }
 main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.5rem; }
 .kicker {
   margin: 0 0 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
@@ -182,19 +191,15 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
   .clip-layout { grid-template-columns: 1fr; gap: 1.25rem; }
 }
 @media (max-width: 768px) {
-  .logo-wordmark { font-size: 0.82rem; letter-spacing: 0.06em; }
-  .header-nav { gap: 0.85rem; }
-  .inquire-link { font-size: 0.75rem; }
-  main { padding-top: calc(var(--header-h) + 1.5rem); }
+  .site-header { height: auto; }
+  .site-header-rail { height: auto; flex-wrap: wrap; padding-top: 0.7rem; padding-bottom: 0.6rem; row-gap: 0.35rem; }
+  .logo-wordmark { font-size: 0.98rem; letter-spacing: 0; }
+  .header-nav { width: 100%; justify-content: flex-start; gap: 1rem; }
+  .inquire-link { font-size: 0.78rem; }
+  main { padding-top: 8rem; }
 }
 </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/site-header.css?v=3" />
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indopacificstock.com/"}, {"@type": "ListItem", "position": 2, "name": "Collections", "item": "https://indopacificstock.com/collections/"}, {"@type": "ListItem", "position": 3, "name": "Banded Sea Krait In Blue Water Mangroves", "item": "https://indopacificstock.com/clip/banded-sea-krait-in-blue-water-mangroves-a059-d009-0306j1/"}]}
-  </script>
 </head>
 <body>
 
@@ -297,6 +302,17 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
       </div>
     </a>
 
+    <a class="clip-card" href="/clip/green-turtle-resting-under-a-coral-ledge-a001-d013-0427sf-v1-0001/">
+      <div class="clip-card-media">
+        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/green-turtle-resting-under-a-coral-ledge-a001-d013-0427sf-v1-0001.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A001_D013_0427SF_V1-0001.mp4"></video>
+      </div>
+      <div class="clip-card-body">
+        <div class="clip-card-title">Green Turtle Resting Under A Coral Ledge</div>
+        <div class="clip-card-meta">Raja Ampat · 5K R3D · Rights Managed</div>
+        <p class="clip-card-desc">A green turtle, Chelonia mydas, rests on the sand beneath a coral ledge, with two shark suckers, Echeneis naucrates, on its shell, Dampier Strait, Raja Ampat, Indonesia, Pacific Ocean</p>
+      </div>
+    </a>
+
     <a class="clip-card" href="/clip/hawksbill-sea-turtle-eating-on-the-reef-a056-d039-0304sx-v1-0028/">
       <div class="clip-card-media">
         <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/hawksbill-sea-turtle-eating-on-the-reef-a056-d039-0304sx-v1-0028.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A056_D039_0304SX_V1-0028.mp4"></video>
@@ -316,17 +332,6 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="clip-card-title">Hawksbill Turtle Eating</div>
         <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
         <p class="clip-card-desc">A hawksbill turtle, Eretmochelys imbricata, digs up coral while looking for food, Dampier Strait, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
-      </div>
-    </a>
-
-    <a class="clip-card" href="/clip/hawksbill-turtle-foraging-a005-d004-05032x-001/">
-      <div class="clip-card-media">
-        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/hawksbill-turtle-foraging-a005-d004-05032x-001.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-01/main/A005_D004_05032X.mp4"></video>
-      </div>
-      <div class="clip-card-body">
-        <div class="clip-card-title">Hawksbill Turtle Foraging — Take 1 of 2</div>
-        <div class="clip-card-meta">Raja Ampat · 5K R3D · Rights Managed</div>
-        <p class="clip-card-desc">A hawksbill turtle, Eretmochelys imbricata, foraging on the reef, Raja Ampat, Indonesia, Pacific Ocean</p>
       </div>
     </a>
 

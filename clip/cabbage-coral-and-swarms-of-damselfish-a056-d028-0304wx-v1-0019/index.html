@@ -26,8 +26,11 @@
   {"@context": "https://schema.org", "@type": "Organization", "@id": "https://indopacificstock.com/#organization", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com", "logo": {"@type": "ImageObject", "url": "https://indopacificstock.com/images/logo.png", "width": 512, "height": 512}, "email": "licensingips@gmail.com"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "VideoObject", "name": "Cabbage Coral And Swarms Of Damselfish", "description": "Swarms of chromis and damselfish swimming above cabbage coral, Sinularia sp., Dampier Strait, Raja Ampat, South West Papua, Indonesia, Pacific Ocean", "contentUrl": "https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A056_D028_0304WX_V1-0019.mp4", "uploadDate": "2026-03-01T00:00:00Z", "keywords": ["32 fps", "8k r3d", "8k red raw", "above", "ampat", "cabbage", "cabbage coral", "cabbage coral and swarms of damselfish", "chromis", "coral", "corals", "dampier", "dampier strait", "damselfish", "habitats", "indonesia", "marine", "marine habitats sponges corals", "ocean", "pacific", "pacific ocean", "papua", "r3d", "raja", "raja ampat", "raw", "red", "sinularia", "sinularia sp", "south"], "author": {"@type": "Organization", "name": "Indo Pacific Stock"}, "publisher": {"@type": "Organization", "@id": "https://indopacificstock.com/#organization", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com", "logo": {"@type": "ImageObject", "url": "https://indopacificstock.com/images/logo.png", "width": 512, "height": 512}}, "isFamilyFriendly": true, "license": "https://indopacificstock.com/license-terms.html", "encodingFormat": "video/r3d", "identifier": "A056_D028_0304WX_V1-0019", "thumbnailUrl": "https://indopacificstock.com/thumbs/cabbage-coral-and-swarms-of-damselfish-a056-d028-0304wx-v1-0019.jpg", "duration": "PT33S"}
+  [{"@context": "https://schema.org", "@type": "VideoObject", "name": "Cabbage Coral And Swarms Of Damselfish", "description": "Swarms of chromis and damselfish swimming above cabbage coral, Sinularia sp., Dampier Strait, Raja Ampat, South West Papua, Indonesia, Pacific Ocean", "contentUrl": "https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A056_D028_0304WX_V1-0019.mp4", "uploadDate": "2026-03-01T00:00:00Z", "keywords": ["32 fps", "8k r3d", "8k red raw", "above", "ampat", "cabbage", "cabbage coral", "cabbage coral and swarms of damselfish", "chromis", "coral", "corals", "dampier", "dampier strait", "damselfish", "habitats", "indonesia", "marine", "marine habitats sponges corals", "ocean", "pacific", "pacific ocean", "papua", "r3d", "raja", "raja ampat", "raw", "red", "sinularia", "sinularia sp", "south"], "author": {"@type": "Organization", "name": "Indo Pacific Stock"}, "publisher": {"@type": "Organization", "@id": "https://indopacificstock.com/#organization", "name": "Indo Pacific Stock", "url": "https://indopacificstock.com", "logo": {"@type": "ImageObject", "url": "https://indopacificstock.com/images/logo.png", "width": 512, "height": 512}}, "isFamilyFriendly": true, "license": "https://indopacificstock.com/license-terms.html", "encodingFormat": "video/r3d", "identifier": "A056_D028_0304WX_V1-0019", "thumbnailUrl": "https://indopacificstock.com/thumbs/cabbage-coral-and-swarms-of-damselfish-a056-d028-0304wx-v1-0019.jpg", "duration": "PT33S"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indopacificstock.com/"}, {"@type": "ListItem", "position": 2, "name": "Collections", "item": "https://indopacificstock.com/collections/"}, {"@type": "ListItem", "position": 3, "name": "Cabbage Coral And Swarms Of Damselfish", "item": "https://indopacificstock.com/clip/cabbage-coral-and-swarms-of-damselfish-a056-d028-0304wx-v1-0019/"}]}]
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -59,15 +62,21 @@ body {
 .logo:hover { opacity: 0.88; }
 .logo-icon { width: 1.5rem; height: 1.5rem; display: block; flex-shrink: 0; }
 .logo-wordmark {
-  font-size: 1.25rem; font-weight: 500; line-height: 1; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text); white-space: nowrap;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.02rem; font-weight: 500; line-height: 1; letter-spacing: -0.01em;
+  text-transform: none; color: var(--text); white-space: nowrap;
 }
-.header-nav { display: flex; align-items: center; gap: 1.35rem; }
+.header-nav { display: flex; align-items: center; gap: 1.65rem; }
 .inquire-link {
   font-size: 0.82rem; font-weight: 400; color: var(--text-secondary);
   text-decoration: none; transition: color 0.2s ease;
 }
 .inquire-link:hover, .inquire-link.is-current { color: var(--accent); }
+.inquire-cta, .inquire-cta:hover, .inquire-cta.is-current {
+  padding: 0.48rem 0.85rem; border-radius: 999px; background: #1D6FA8; color: #fff; font-weight: 600;
+}
+.inquire-cta:hover { background: #185B8A; }
+.cart-link { display: inline-flex; align-items: center; gap: 0.35rem; }
 main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.5rem; }
 .kicker {
   margin: 0 0 0.5rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
@@ -182,19 +191,15 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
   .clip-layout { grid-template-columns: 1fr; gap: 1.25rem; }
 }
 @media (max-width: 768px) {
-  .logo-wordmark { font-size: 0.82rem; letter-spacing: 0.06em; }
-  .header-nav { gap: 0.85rem; }
-  .inquire-link { font-size: 0.75rem; }
-  main { padding-top: calc(var(--header-h) + 1.5rem); }
+  .site-header { height: auto; }
+  .site-header-rail { height: auto; flex-wrap: wrap; padding-top: 0.7rem; padding-bottom: 0.6rem; row-gap: 0.35rem; }
+  .logo-wordmark { font-size: 0.98rem; letter-spacing: 0; }
+  .header-nav { width: 100%; justify-content: flex-start; gap: 1rem; }
+  .inquire-link { font-size: 0.78rem; }
+  main { padding-top: 8rem; }
 }
 </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/site-header.css?v=3" />
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indopacificstock.com/"}, {"@type": "ListItem", "position": 2, "name": "Collections", "item": "https://indopacificstock.com/collections/"}, {"@type": "ListItem", "position": 3, "name": "Cabbage Coral And Swarms Of Damselfish", "item": "https://indopacificstock.com/clip/cabbage-coral-and-swarms-of-damselfish-a056-d028-0304wx-v1-0019/"}]}
-  </script>
 </head>
 <body>
 
@@ -308,6 +313,17 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
       </div>
     </a>
 
+    <a class="clip-card" href="/clip/green-coloured-soft-corals-a010-d044-0309dw-v1-0023/">
+      <div class="clip-card-media">
+        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/green-coloured-soft-corals-a010-d044-0309dw-v1-0023.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-03/main/A010_D044_0309DW_V1-0023.mp4"></video>
+      </div>
+      <div class="clip-card-body">
+        <div class="clip-card-title">Green Coloured Soft Corals</div>
+        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
+        <p class="clip-card-desc">Green leather corals, Sinularia sp., in the Misool area of Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
+      </div>
+    </a>
+
     <a class="clip-card" href="/clip/hard-coral-garden-with-branching-and-cabbage-corals-a007-d033-0308t4/">
       <div class="clip-card-media">
         <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/hard-coral-garden-with-branching-and-cabbage-corals-a007-d033-0308t4.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A007_D033_0308T4.mp4"></video>
@@ -316,17 +332,6 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         <div class="clip-card-title">Hard Coral Garden With Branching And Cabbage Corals</div>
         <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
         <p class="clip-card-desc">Forward push over a healthy garden of cabbage coral, Turbinaria sp., and branching corals, Acropora sp., Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
-      </div>
-    </a>
-
-    <a class="clip-card" href="/clip/healthy-cabbage-coral-a056-d026-0304oa-v1-0018/">
-      <div class="clip-card-media">
-        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/healthy-cabbage-coral-a056-d026-0304oa-v1-0018.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A056_D026_0304OA_V1-0018.mp4"></video>
-      </div>
-      <div class="clip-card-body">
-        <div class="clip-card-title">Healthy Cabbage Coral</div>
-        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
-        <p class="clip-card-desc">A healthy patch of cabbage coral, Sinularia sp., Dampier Strait, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
       </div>
     </a>
 
