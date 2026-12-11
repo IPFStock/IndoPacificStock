@@ -350,6 +350,7 @@ PREVIEW_TERMS = {
     "red-raptor-stock-footage": ("coral", "reef"),
     "documentary-b-roll-indo-pacific": ("whale shark", "coral", "reef"),
     "seahorse-stock-footage": ("seahorse", "hippocampus"),
+    "sweetlips-stock-footage": ("giant sweetlips",),
 }
 
 
@@ -1777,20 +1778,24 @@ def collection_defs() -> list[CollectionDef]:
             "title": "Sweetlips Stock Footage",
             "h1": "Sweetlips Stock Footage Indonesia",
             "description": (
-                "License sweetlips stock footage from Indonesia — giant and ribboned sweetlips "
-                "on reefs in Raja Ampat and Komodo, rights-managed as R3D."
+                "License sweetlips stock footage from Indonesia — giant sweetlips, ribboned sweetlips, "
+                "and diagonal-banded sweetlips on reefs in Raja Ampat and Komodo, rights-managed as R3D."
             ),
-            "keywords": "sweetlips stock footage, giant sweetlips video, Plectorhinchus footage, Raja Ampat sweetlips",
+            "keywords": (
+                "sweetlips stock footage, giant sweetlips, giant sweetlips fish, ribboned sweetlips, "
+                "diagonal-banded sweetlips, Plectorhinchus albovittatus, Plectorhinchus polytaenia, "
+                "Plectorhinchus lineatus, Raja Ampat sweetlips"
+            ),
             "match": match_any("sweetlips", "plectorhinchus"),
             "limit": 24,
             "related": ["raja-ampat-stock-footage", "schooling-fish-stock-footage", "coral-reef-stock-footage"],
             "paragraphs": [
-                "Sweetlips filmed on Indonesian reefs, mostly in Raja Ampat, with additional Komodo coverage. Useful as recognizable reef-fish B-roll with a real location in the caption.",
+                "The clips include giant sweetlips, Plectorhinchus albovittatus, ribboned sweetlips, Plectorhinchus polytaenia, and diagonal-banded sweetlips, Plectorhinchus lineatus. Most were filmed in Raja Ampat, with additional coverage from Komodo.",
             ],
             "bullets": [
-                "Sweetlips stock footage from Indonesia",
-                "Raja Ampat and Komodo",
-                "Rights-managed R3D",
+                "Giant sweetlips, Plectorhinchus albovittatus",
+                "Ribboned sweetlips, Plectorhinchus polytaenia",
+                "Diagonal-banded sweetlips, Plectorhinchus lineatus",
             ],
         },
         {
