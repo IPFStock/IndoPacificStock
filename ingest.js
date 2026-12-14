@@ -392,6 +392,54 @@ const TAXON_BY_LATIN = {
     family: 'Lutjanidae (Snappers)',
     latinName: 'Macolor macularis',
   },
+  'macular macularis': {
+    category: BROAD_TAXA.REEF_FISH,
+    species: 'Midnight Snapper',
+    family: 'Lutjanidae (Snappers)',
+    latinName: 'Macolor macularis',
+  },
+  'gymnothorax javanicus': {
+    category: BROAD_TAXA.REEF_FISH,
+    species: 'Giant Moray',
+    family: 'Muraenidae (Moray Eels)',
+    latinName: 'Gymnothorax javanicus',
+  },
+  'chaetodon ocellicaudus': {
+    category: BROAD_TAXA.REEF_FISH,
+    species: 'Spot-tail Butterflyfish',
+    family: 'Chaetodontidae (Butterflyfish)',
+    latinName: 'Chaetodon ocellicaudus',
+  },
+  'amphiprion perideraion': {
+    category: BROAD_TAXA.REEF_FISH,
+    species: 'Pink Anemonefish',
+    family: 'Pomacentridae (Damselfish)',
+    latinName: 'Amphiprion perideraion',
+  },
+  'heteractis magnifica': {
+    category: BROAD_TAXA.HABITATS,
+    species: 'Magnificent Sea Anemone',
+    family: 'Stichodactylidae (Sea Anemones)',
+    latinName: 'Heteractis magnifica',
+  },
+  'selar crumenophthalmus': {
+    category: BROAD_TAXA.PELAGIC,
+    species: 'Bigeye Scad',
+    family: 'Carangidae (Jacks and Scads)',
+    latinName: 'Selar crumenophthalmus',
+  },
+  'montipora sp': {
+    category: BROAD_TAXA.HABITATS,
+    species: 'Cabbage Coral',
+    family: 'Montiporidae (Montipora Corals)',
+    latinName: 'Montipora sp.',
+  },
+  'pavona sp': {
+    category: BROAD_TAXA.HABITATS,
+    species: 'Cactus Coral',
+    family: 'Agariciidae (Cactus Corals)',
+    latinName: 'Pavona sp.',
+  },
   'toxotes jaculatrix': {
     category: BROAD_TAXA.REEF_FISH,
     species: 'Banded Archerfish',
@@ -611,6 +659,15 @@ const TAXON_PATTERN_RULES = [
   {
     pattern: /longnose emperor|lethrinus olivaceus/i,
     taxon: TAXON_BY_LATIN['lethrinus olivaceus'],
+  },
+  {
+    pattern: /surgeonfish|acanthurus/i,
+    taxon: {
+      category: BROAD_TAXA.REEF_FISH,
+      species: 'Surgeonfish',
+      family: 'Acanthuridae (Surgeonfish)',
+      latinName: '',
+    },
   },
   {
     pattern: /damselfish|pomacentrid/i,
