@@ -548,6 +548,12 @@ const TAXON_BY_LATIN = {
     family: 'Chaetodontidae (Butterflyfish)',
     latinName: 'Heniochus acuminatus',
   },
+  'platax boersii': {
+    category: BROAD_TAXA.REEF_FISH,
+    species: 'Golden Batfish',
+    family: 'Ephippidae (Batfish)',
+    latinName: 'Platax boersii',
+  },
   'bolbometopon muricatum': {
     category: BROAD_TAXA.REEF_FISH,
     species: 'Bumphead Parrotfish',
@@ -707,6 +713,10 @@ const TAXON_PATTERN_RULES = [
   {
     pattern: /heniochus acuminatus|longfin bannerfish/i,
     taxon: TAXON_BY_LATIN['heniochus acuminatus'],
+  },
+  {
+    pattern: /platax boersii|golden batfish|platax/i,
+    taxon: TAXON_BY_LATIN['platax boersii'],
   },
   {
     pattern: /bannerfish|heniochus/i,
