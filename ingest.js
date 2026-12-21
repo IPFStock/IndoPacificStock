@@ -554,6 +554,12 @@ const TAXON_BY_LATIN = {
     family: 'Ephippidae (Batfish)',
     latinName: 'Platax boersii',
   },
+  'platax orbicularis': {
+    category: BROAD_TAXA.REEF_FISH,
+    species: 'Orbicular Batfish',
+    family: 'Ephippidae (Batfish)',
+    latinName: 'Platax orbicularis',
+  },
   'bolbometopon muricatum': {
     category: BROAD_TAXA.REEF_FISH,
     species: 'Bumphead Parrotfish',
@@ -713,6 +719,10 @@ const TAXON_PATTERN_RULES = [
   {
     pattern: /heniochus acuminatus|longfin bannerfish/i,
     taxon: TAXON_BY_LATIN['heniochus acuminatus'],
+  },
+  {
+    pattern: /platax orbicularis|orbicular batfish/i,
+    taxon: TAXON_BY_LATIN['platax orbicularis'],
   },
   {
     pattern: /platax boersii|golden batfish|platax/i,
