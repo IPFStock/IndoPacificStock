@@ -530,6 +530,24 @@ const TAXON_BY_LATIN = {
     family: 'Caesionidae (Fusiliers)',
     latinName: 'Caesio caerulaurea',
   },
+  'arothron stellatus': {
+    category: BROAD_TAXA.REEF_FISH,
+    species: 'Starry Pufferfish',
+    family: 'Tetraodontidae (Pufferfish)',
+    latinName: 'Arothron stellatus',
+  },
+  'neoniphon argenteus': {
+    category: BROAD_TAXA.REEF_FISH,
+    species: 'Squirrelfish',
+    family: 'Holocentridae (Squirrelfish)',
+    latinName: 'Neoniphon argenteus',
+  },
+  'myripristis violacea': {
+    category: BROAD_TAXA.REEF_FISH,
+    species: 'Soldierfish',
+    family: 'Holocentridae (Squirrelfish)',
+    latinName: 'Myripristis violacea',
+  },
   'pterocaesio digramma': {
     category: BROAD_TAXA.BENTHIC_SCHOOLING,
     species: 'Double-lined Fusilier',
@@ -680,6 +698,18 @@ const TAXON_PATTERN_RULES = [
       family: 'Acanthuridae (Surgeonfish)',
       latinName: '',
     },
+  },
+  {
+    pattern: /starry pufferfish|arothron stellatus/i,
+    taxon: TAXON_BY_LATIN['arothron stellatus'],
+  },
+  {
+    pattern: /squirrelfish|neoniphon argenteus/i,
+    taxon: TAXON_BY_LATIN['neoniphon argenteus'],
+  },
+  {
+    pattern: /soldierfish|myripristis violacea/i,
+    taxon: TAXON_BY_LATIN['myripristis violacea'],
   },
   {
     pattern: /damselfish|pomacentrid/i,
