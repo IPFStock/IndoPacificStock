@@ -49,7 +49,7 @@
     button.type = "button";
     button.className = "btn btn-secondary";
     button.id = "clip-add-cart";
-    button.textContent = "Add to cart";
+    button.textContent = "Add to clip bin";
     link.parentElement.insertBefore(button, link.nextSibling);
 
     var rate = document.createElement("p");
@@ -90,14 +90,14 @@
         var record = index && index[slug] ? index[slug] : null;
         var cart = new window.IPFStockCart.LicenseCart();
         showRate(record);
-        button.textContent = cart.has(slug) ? "In cart" : "Add to cart";
+        button.textContent = cart.has(slug) ? "In clip bin" : "Add to clip bin";
         button.addEventListener("click", function () {
           if (cart.has(slug)) {
             cart.remove(slug);
-            button.textContent = "Add to cart";
+            button.textContent = "Add to clip bin";
           } else {
             cart.add(pageItem(record));
-            button.textContent = "In cart";
+            button.textContent = "In clip bin";
           }
           paint();
         });
@@ -110,7 +110,7 @@
       return;
     }
     var script = document.createElement("script");
-    script.src = "/cart.js?v=2";
+    script.src = "/cart.js?v=3";
     script.onload = done;
     document.body.appendChild(script);
   }

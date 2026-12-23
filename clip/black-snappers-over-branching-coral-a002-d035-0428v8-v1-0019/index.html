@@ -154,6 +154,20 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
 .prose strong { color: var(--text); font-weight: 600; }
 .related { margin-top: 2.5rem; }
 .related h2 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+.clip-sequence { margin-top: 2.5rem; }
+.clip-sequence[hidden] { display: none; }
+.clip-sequence h2 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+.clip-sequence-strip { display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 0.35rem; margin-top: 0.85rem; }
+.clip-sequence-item { flex: 0 0 11.5rem; color: inherit; }
+.clip-sequence-item.is-current { outline: 2px solid var(--accent); outline-offset: 2px; }
+.clip-sequence-item a { color: inherit; text-decoration: none; }
+.clip-sequence-item img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0F172A; border-radius: 2px; }
+.clip-sequence-step, .clip-sequence-name { display: block; margin-top: 0.3rem; font-size: 0.75rem; line-height: 1.3; }
+.clip-sequence-step { color: var(--muted); }
+.clip-sequence-add, .clip-sequence-add-all {
+  margin-top: 0.4rem; padding: 0.35rem 0.55rem; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: 0.72rem; cursor: pointer;
+}
 .breadcrumbs {
   display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
   font-size: 0.78rem; color: var(--muted); margin-bottom: 1.25rem;
@@ -221,7 +235,7 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
       <nav class="header-nav" aria-label="Site navigation">
         <a href="/collections/" class="inquire-link">Collections</a>
         <a href="/licensing-guide.html" class="inquire-link">How it Works</a>
-        <a href="/?cart=1" class="inquire-link cart-link">Cart<span class="shot-list-count" data-cart-count hidden>0</span></a>
+        <a href="/?cart=1" class="inquire-link cart-link">Clip bin<span class="shot-list-count" data-cart-count hidden>0</span></a>
         <a href="/inquire.html" class="inquire-link inquire-cta">Inquire</a>
       </nav>
     </div>
@@ -264,9 +278,11 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
         </aside>
       </div>
 
+      <section class="clip-sequence" id="clip-sequence" hidden data-slug="black-snappers-over-branching-coral-a002-d035-0428v8-v1-0019"></section>
+      
       <section class="related" aria-labelledby="related-heading">
         <h2 id="related-heading">Related stock footage</h2>
-        <p class="page-meta">More rights-managed Indo-Pacific clips from the archive.</p>
+        <p class="page-meta">Other clips of the same species.</p>
         <div class="clip-grid">
           
     <a class="clip-card" href="/clip/midnight-snapper-and-ribbon-sweetlips-a045-d012-0222z0/">
@@ -280,63 +296,9 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
       </div>
     </a>
 
-    <a class="clip-card" href="/clip/a-school-of-bumphead-parrotfish-a046-d041-0223l7-v1-0030/">
-      <div class="clip-card-media">
-        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/a-school-of-bumphead-parrotfish-a046-d041-0223l7-v1-0030.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-04/main/A046_D041_0223L7_V1-0030.mp4"></video>
-      </div>
-      <div class="clip-card-body">
-        <div class="clip-card-title">A School Of Bumphead Parrotfish</div>
-        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
-        <p class="clip-card-desc">A group of bumphead parrotfish, Bolbometopon muricatum, swimming on the reef, Raja Ampat, South Papua, Indonesia, Pacific Ocean</p>
-      </div>
-    </a>
-
-    <a class="clip-card" href="/clip/anemonefish-and-hard-corals-a044-d032-0222pg-v1-0021/">
-      <div class="clip-card-media">
-        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/anemonefish-and-hard-corals-a044-d032-0222pg-v1-0021.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A044_D032_0222PG_V1-0021.mp4"></video>
-      </div>
-      <div class="clip-card-body">
-        <div class="clip-card-title">Anemonefish And Hard Corals</div>
-        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
-        <p class="clip-card-desc">Two false clownfish, Amphiprion ocellaris, swim around an anemone surrounded by Acropora plate coral and branching coral and other fish in the water column, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
-      </div>
-    </a>
-
-    <a class="clip-card" href="/clip/anemonefish-and-seafan-a046-d025-02234m-v1-0016/">
-      <div class="clip-card-media">
-        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/anemonefish-and-seafan-a046-d025-02234m-v1-0016.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-04/main/A046_D025_02234M_V1-0016.mp4"></video>
-      </div>
-      <div class="clip-card-body">
-        <div class="clip-card-title">Anemonefish And Seafan</div>
-        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
-        <p class="clip-card-desc">Ocellated anemonefish, Amphiprion ocellaris, and a magnificent anemone, Heteractis magnifica, with a red gorgonian seafan and backlit by the sun, Raja Ampat, South Papua, Indonesia, Pacific Ocean</p>
-      </div>
-    </a>
-
-    <a class="clip-card" href="/clip/archer-fish-and-mangrove-trees-a059-d021-0306f6-v1-0020/">
-      <div class="clip-card-media">
-        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/archer-fish-and-mangrove-trees-a059-d021-0306f6-v1-0020.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A059_D021_0306F6_V1-0020.mp4"></video>
-      </div>
-      <div class="clip-card-body">
-        <div class="clip-card-title">Archer Fish And Mangrove Trees — Take 1 of 2</div>
-        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
-        <p class="clip-card-desc">A lone archer fish, Toxotes jaculatrix, explores mangrove roots in the shallows in the blue water mangrove system of Gam Island, Dampier Strait, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
-      </div>
-    </a>
-
-    <a class="clip-card" href="/clip/archer-fish-and-mangrove-trees-a059-d029-03061u/">
-      <div class="clip-card-media">
-        <video muted preload="metadata" playsinline poster="https://indopacificstock.com/thumbs/archer-fish-and-mangrove-trees-a059-d029-03061u.jpg" src="https://raw.githubusercontent.com/IPFStock/ip-assets-02/main/A059_D029_03061U.mp4"></video>
-      </div>
-      <div class="clip-card-body">
-        <div class="clip-card-title">Archer Fish And Mangrove Trees — Take 2 of 2</div>
-        <div class="clip-card-meta">Raja Ampat · 8K R3D · Rights Managed</div>
-        <p class="clip-card-desc">A single archer fish, Toxotes jaculatrix, swimming below the surface with trees visible above in the blue water mangrove system of Gam Island, Dampier Strait, Raja Ampat, South West Papua, Indonesia, Pacific Ocean</p>
-      </div>
-    </a>
-
         </div>
       </section>
+
     </div>
   </main>
 
@@ -345,6 +307,7 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
     <p class="site-footer-line">© 2026 Indo Pacific Stock · All footage rights reserved · <a href="/collections/">Collections</a> · <a href="/terms.html">Terms</a> · <a href="/license-terms.html">License Terms</a> · <a href="/privacy.html">Privacy</a></p>
   </footer>
 
-  <script src="/header-cart.js?v=3"></script>
+  <script src="/header-cart.js?v=4"></script>
+  <script src="/clip-sequence.js?v=1"></script>
 </body>
 </html>

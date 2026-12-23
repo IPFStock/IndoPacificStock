@@ -179,6 +179,20 @@ main { flex: 1; padding-top: calc(var(--header-h) + 2.25rem); padding-bottom: 3.
 .prose strong { color: var(--text); font-weight: 600; }
 .related { margin-top: 2.5rem; }
 .related h2 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+.clip-sequence { margin-top: 2.5rem; }
+.clip-sequence[hidden] { display: none; }
+.clip-sequence h2 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+.clip-sequence-strip { display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 0.35rem; margin-top: 0.85rem; }
+.clip-sequence-item { flex: 0 0 11.5rem; color: inherit; }
+.clip-sequence-item.is-current { outline: 2px solid var(--accent); outline-offset: 2px; }
+.clip-sequence-item a { color: inherit; text-decoration: none; }
+.clip-sequence-item img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0F172A; border-radius: 2px; }
+.clip-sequence-step, .clip-sequence-name { display: block; margin-top: 0.3rem; font-size: 0.75rem; line-height: 1.3; }
+.clip-sequence-step { color: var(--muted); }
+.clip-sequence-add, .clip-sequence-add-all {
+  margin-top: 0.4rem; padding: 0.35rem 0.55rem; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: 0.72rem; cursor: pointer;
+}
 .breadcrumbs {
   display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
   font-size: 0.78rem; color: var(--muted); margin-bottom: 1.25rem;
@@ -614,7 +628,7 @@ def header_html(active: str | None = None) -> str:
         return f'<a href="{href}" class="{" ".join(classes)}"{current}>{label}</a>'
 
     cart = (
-        '<a href="/?cart=1" class="inquire-link cart-link">Cart'
+        '<a href="/?cart=1" class="inquire-link cart-link">Clip bin'
         '<span class="shot-list-count" data-cart-count hidden>0</span></a>'
     )
     return f"""
@@ -656,6 +670,7 @@ def page_shell(
     og_image_alt: str | None = None,
     active_nav: str | None = None,
     keywords: str | None = None,
+    extra_scripts: str = "",
 ) -> str:
     keywords_tag = (
         f'  <meta name="keywords" content="{esc(keywords)}" />\n' if keywords else ""
@@ -708,8 +723,8 @@ def page_shell(
 {header_html(active_nav)}
 {body}
 {footer_html()}
-  <script src="/header-cart.js?v=3"></script>
-</body>
+  <script src="/header-cart.js?v=4"></script>
+{extra_scripts}</body>
 </html>
 """
 
@@ -739,34 +754,24 @@ def clip_card_html(clip: dict, take_labels: dict[str, str] | None = None) -> str
 
 def related_clips(clip: dict, catalog: list[dict], limit: int = 6) -> list[dict]:
     slug = clip["slug"]
+    species = (clip.get("species") or "").strip().lower()
+    if not species:
+        return []
     region = (clip.get("region") or "").lower()
-    category = (clip.get("category") or "").lower()
-    species = (clip.get("species") or "").lower()
     scored: list[tuple[int, dict]] = []
     for other in catalog:
         if other["slug"] == slug:
             continue
-        score = 0
+        if (other.get("species") or "").strip().lower() != species:
+            continue
+        score = 4
         if region and (other.get("region") or "").lower() == region:
             score += 3
-        if category and (other.get("category") or "").lower() == category:
-            score += 2
-        if species and species in (other.get("species") or "").lower():
-            score += 4
         if clip_title(other) and clip_title(other) == clip_title(clip):
             score += 8
-        if score:
-            scored.append((score, other))
+        scored.append((score, other))
     scored.sort(key=lambda item: (-item[0], item[1].get("title") or ""))
-    picks = [item[1] for item in scored[:limit]]
-    if len(picks) < limit:
-        for other in catalog:
-            if other["slug"] == slug or other in picks:
-                continue
-            picks.append(other)
-            if len(picks) >= limit:
-                break
-    return picks
+    return [item[1] for item in scored[:limit]]
 
 
 def master_delivery_label(clip: dict) -> str:
@@ -882,6 +887,17 @@ def build_clip_page(
 
     related = related_clips(clip, catalog)
     related_html = "".join(clip_card_html(item, take_labels) for item in related)
+    related_section = ""
+    if related:
+        related_section = f"""
+      <section class="related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related stock footage</h2>
+        <p class="page-meta">Other clips of the same species.</p>
+        <div class="clip-grid">
+          {related_html}
+        </div>
+      </section>
+"""
     poster_attr = f' poster="{esc(still)}"' if still else ""
     browse_links = " · ".join(
         f'<a href="/collections/{esc(slug)}/">{esc(label)}</a>'
@@ -928,13 +944,8 @@ def build_clip_page(
         </aside>
       </div>
 
-      <section class="related" aria-labelledby="related-heading">
-        <h2 id="related-heading">Related stock footage</h2>
-        <p class="page-meta">More rights-managed Indo-Pacific clips from the archive.</p>
-        <div class="clip-grid">
-          {related_html}
-        </div>
-      </section>
+      <section class="clip-sequence" id="clip-sequence" hidden data-slug="{esc(slug)}"></section>
+      {related_section}
     </div>
   </main>
 """
@@ -947,6 +958,7 @@ def build_clip_page(
         og_type="video.other",
         og_image=still or None,
         keywords=keyword_str or None,
+        extra_scripts='  <script src="/clip-sequence.js?v=1"></script>\n',
     )
 
 

@@ -89,7 +89,7 @@
       <nav class="header-nav" aria-label="Site navigation">
         <a href="/collections/" class="inquire-link">Collections</a>
         <a href="/licensing-guide.html" class="inquire-link">How it Works</a>
-        <a href="/?cart=1" class="inquire-link cart-link">Cart<span class="shot-list-count" data-cart-count hidden>0</span></a>
+        <a href="/?cart=1" class="inquire-link cart-link">Clip bin<span class="shot-list-count" data-cart-count hidden>0</span></a>
         <a href="/inquire.html" class="inquire-link inquire-cta">Inquire</a>
       </nav>
     </div>
@@ -101,7 +101,7 @@
       <h1 id="title">Shared selects</h1>
       <p class="lead" id="lead">Loading the clips in this link.</p>
       <div class="actions" id="actions" hidden>
-        <button type="button" class="btn btn-primary" id="add-btn">Add these to my cart</button>
+        <button type="button" class="btn btn-primary" id="add-btn">Add these to my clip bin</button>
         <button type="button" class="btn btn-secondary" id="license-btn">License this list</button>
         <button type="button" class="btn btn-secondary" id="copy-btn">Copy link</button>
       </div>
@@ -110,8 +110,8 @@
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/cart.js?v=2"></script>
-  <script src="/header-cart.js"></script>
+  <script src="/cart.js?v=3"></script>
+  <script src="/header-cart.js?v=4"></script>
   <script>
     const cartApi = window.IPFStockCart;
     const params = new URLSearchParams(window.location.search);
@@ -190,7 +190,7 @@
       found = resolved.map((item) => item.clip).filter(Boolean);
       if (!codes.length) {
         titleEl.textContent = 'No shot list in this link';
-        leadEl.textContent = 'Add clips to the cart, then choose Copy link. The address you send opens this page.';
+        leadEl.textContent = 'Add clips to the clip bin, then choose Copy link. The address you send opens this page.';
         return;
       }
       titleEl.textContent = count === 1 ? '1 clip' : `${count} clips`;
@@ -225,12 +225,12 @@
     addBtn.addEventListener('click', () => {
       const added = addFoundToCart();
       if (added === 0) {
-        addBtn.textContent = 'Already in your cart';
-        toast('These clips are already in your cart.');
+        addBtn.textContent = 'Already in your clip bin';
+        toast('These clips are already in your clip bin.');
         return;
       }
-      addBtn.textContent = added === found.length ? 'Added to cart' : `Added ${added}`;
-      toast(added === 1 ? 'Added 1 clip to your cart.' : `Added ${added} clips to your cart.`);
+      addBtn.textContent = added === found.length ? 'Added to clip bin' : `Added ${added}`;
+      toast(added === 1 ? 'Added 1 clip to your clip bin.' : `Added ${added} clips to your clip bin.`);
     });
 
     licenseBtn.addEventListener('click', () => {

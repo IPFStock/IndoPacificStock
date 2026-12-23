@@ -403,11 +403,20 @@
 
     .shot-list-item {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: 4.6rem minmax(0, 1fr) auto;
       gap: 0.5rem;
       align-items: start;
       padding-bottom: 0.65rem;
       border-bottom: 1px solid var(--border);
+    }
+
+    .shot-list-item-still {
+      display: block;
+      width: 4.6rem;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: var(--video-stage);
+      border-radius: 2px;
     }
 
     .shot-list-item:last-child {
@@ -904,7 +913,40 @@
     .search-sequence-item {
       flex: 0 0 11.5rem;
       color: inherit;
+    }
+
+    .search-sequence-item a {
+      color: inherit;
       text-decoration: none;
+    }
+
+    .search-sequence-add,
+    .search-sequence-add-all,
+    .card-bin-btn {
+      margin-top: 0.4rem;
+      padding: 0.35rem 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .search-sequence-add-all {
+      margin: 0 0 0.55rem 0.6rem;
+    }
+
+    .search-sequence-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.5rem;
+    }
+
+    .card-bin-btn {
+      justify-self: start;
     }
 
     .search-sequence-item img {
@@ -2583,7 +2625,7 @@
           aria-expanded="false"
           aria-controls="shot-list-drawer"
         >
-          Cart
+          Clip bin
           <span class="shot-list-count" id="shot-list-count" hidden>0</span>
         </button>
         <a href="inquire.html" class="inquire-link inquire-cta">Inquire</a>
@@ -2840,16 +2882,16 @@
   <div class="shot-list-drawer-overlay" id="shot-list-drawer-overlay" aria-hidden="true">
     <aside class="shot-list-drawer" id="shot-list-drawer" role="dialog" aria-modal="true" aria-labelledby="shot-list-drawer-title">
       <div class="shot-list-drawer-header">
-        <h2 class="shot-list-drawer-title" id="shot-list-drawer-title">Cart</h2>
-        <button type="button" class="shot-list-drawer-close" id="shot-list-drawer-close" aria-label="Close cart">×</button>
+        <h2 class="shot-list-drawer-title" id="shot-list-drawer-title">Clip bin</h2>
+        <button type="button" class="shot-list-drawer-close" id="shot-list-drawer-close" aria-label="Close clip bin">×</button>
       </div>
       <div class="shot-list-drawer-body">
-        <p class="shot-list-empty" id="shot-list-empty">No clips added yet. Open a clip and choose Add to Cart.</p>
+        <p class="shot-list-empty" id="shot-list-empty">No clips added yet. Add a clip from search, the preview, a clip page, or a sequence.</p>
         <ul class="shot-list-items" id="shot-list-items" hidden></ul>
       </div>
       <div class="shot-list-drawer-footer" id="shot-list-drawer-footer" hidden>
         <button type="button" class="shot-list-copy-btn" id="shot-list-copy-btn">Copy link</button>
-        <button type="button" class="shot-list-clear-btn" id="shot-list-clear-btn">Clear Cart</button>
+        <button type="button" class="shot-list-clear-btn" id="shot-list-clear-btn">Clear clip bin</button>
         <button type="button" class="shot-list-submit-btn" id="shot-list-submit-btn">Submit License Request</button>
       </div>
     </aside>
@@ -2951,7 +2993,7 @@
             </div>
           </div>
           <div class="modal-actions">
-            <button type="button" class="checkout-btn" id="checkout-btn">Add to Cart</button>
+            <button type="button" class="checkout-btn" id="checkout-btn">Add to clip bin</button>
             <button type="button" class="copy-link-btn" id="copy-link-btn">Copy link</button>
           </div>
         </div>
@@ -2962,7 +3004,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js?v=sequence1"></script>
-  <script src="cart.js?v=2"></script>
+  <script src="cart.js?v=3"></script>
   <script>
   (async function () {
     'use strict';
@@ -3069,7 +3111,7 @@
     function updateModalCartButton(asset) {
       if (!asset) return;
       const inCart = licenseCart.has(asset.slug);
-      checkoutBtn.textContent = inCart ? 'In Cart — Remove' : 'Add to Cart';
+      checkoutBtn.textContent = inCart ? 'In clip bin — Remove' : 'Add to clip bin';
       checkoutBtn.classList.toggle('checkout-btn--in-cart', inCart);
       checkoutBtn.setAttribute('aria-pressed', String(inCart));
     }
@@ -3087,6 +3129,7 @@
 
       shotListItems.innerHTML = items.map((item) => (
         `<li class="shot-list-item" data-cart-slug="${escapeHtml(item.slug)}">` +
+          `<img class="shot-list-item-still" src="thumbs/${encodeURIComponent(item.slug)}.jpg" alt="">` +
           `<div>` +
             `<span class="shot-list-item-title">${escapeHtml(item.title)}</span>` +
             `<span class="shot-list-item-meta">${escapeHtml(item.reelId)} · ${escapeHtml(item.tierLabel)}${item.region ? ` · ${escapeHtml(item.region)}` : ''}</span>` +
@@ -3096,8 +3139,35 @@
       )).join('');
     }
 
+    function paintBinButtons() {
+      document.querySelectorAll('[data-bin-slug]').forEach((button) => {
+        const slug = button.getAttribute('data-bin-slug');
+        button.textContent = licenseCart.has(slug) ? 'In clip bin' : 'Add to clip bin';
+      });
+      document.querySelectorAll('[data-bin-all]').forEach((button) => {
+        const slugs = String(button.getAttribute('data-bin-slugs') || '').split(',').filter(Boolean);
+        const allIn = slugs.length > 0 && slugs.every((slug) => licenseCart.has(slug));
+        button.textContent = allIn ? 'Sequence in clip bin' : 'Add sequence to clip bin';
+      });
+    }
+
+    function addSlugToBin(slug) {
+      const asset = assetCatalog.get(slug);
+      if (!asset) return false;
+      return licenseCart.add(buildCartItemFromAsset(asset));
+    }
+
+    function addSlugsToBin(slugs) {
+      let added = 0;
+      slugs.forEach((slug) => {
+        if (addSlugToBin(slug)) added += 1;
+      });
+      return added;
+    }
+
     function updateShotListChrome() {
       renderShotListItems();
+      paintBinButtons();
       if (activeAsset) updateModalCartButton(activeAsset);
     }
 
@@ -3153,14 +3223,45 @@
       if (!button) return;
       const slug = button.getAttribute('data-remove-slug');
       if (licenseCart.remove(slug)) {
-        showToast('Removed from cart.');
+        showToast('Removed from clip bin.');
       }
     });
 
     shotListClearBtn.addEventListener('click', () => {
       if (licenseCart.count() === 0) return;
       licenseCart.clear();
-      showToast('Cart cleared.');
+      showToast('Clip bin cleared.');
+    });
+
+    document.addEventListener('click', (event) => {
+      const sequenceBtn = event.target.closest('[data-bin-all]');
+      if (sequenceBtn) {
+        event.preventDefault();
+        const slugs = String(sequenceBtn.getAttribute('data-bin-slugs') || '').split(',').filter(Boolean);
+        const added = addSlugsToBin(slugs);
+        if (added === 0) {
+          showToast('Sequence already in clip bin.');
+        } else {
+          showToast(added === 1 ? 'Added 1 clip to clip bin.' : `Added ${added} clips to clip bin.`);
+        }
+        return;
+      }
+
+      const binBtn = event.target.closest('.card-bin-btn, .search-sequence-add');
+      if (!binBtn) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const slug = binBtn.getAttribute('data-bin-slug');
+      if (!slug) return;
+      if (licenseCart.has(slug)) {
+        licenseCart.remove(slug);
+        showToast('Removed from clip bin.');
+        return;
+      }
+      if (addSlugToBin(slug)) {
+        const count = licenseCart.count();
+        showToast(`Added to clip bin (${count} clip${count !== 1 ? 's' : ''}).`);
+      }
     });
 
     shotListCopyBtn.addEventListener('click', async () => {
@@ -3228,7 +3329,10 @@
       onCardsAppended: (appendedCards) => {
         appendedCards.forEach((card) => observeCardVideoPreview(card));
       },
-      onFilterComplete: (matchedCards) => renderSearchSequences(matchedCards),
+      onFilterComplete: (matchedCards) => {
+        renderSearchSequences(matchedCards);
+        paintBinButtons();
+      },
       taxonomicSelects: {
         taxaCategory: filterTaxaCategory,
       },
@@ -3941,6 +4045,7 @@
           `<meta itemprop="contentUrl" content="${escapeHtml(videoFallback || videoUrl)}">` +
           `<h2 class="card-title" itemprop="headline"><a class="card-title-link" href="clip/${escapeHtml(slug)}/" itemprop="url">${escapeHtml(displayTitle(data.title))}</a></h2>` +
           `<p class="card-meta">${escapeHtml(cardMetaText(enriched))}</p>` +
+          `<button type="button" class="card-bin-btn" data-bin-slug="${escapeHtml(slug)}">Add to clip bin</button>` +
         `</div>`;
 
       const video = article.querySelector('video');
@@ -4508,17 +4613,24 @@
           const slug = card.dataset.assetId;
           const title = card.dataset.title || '';
           return (
-            `<a class="search-sequence-item" href="clip/${encodeURIComponent(slug)}/">` +
-              `<img src="thumbs/${encodeURIComponent(slug)}.jpg" alt="">` +
-              `<span class="search-sequence-step">${index + 1} of ${sequence.cards.length}</span>` +
-              `<span class="search-sequence-name">${escapeHtml(title)}</span>` +
-            `</a>`
+            `<div class="search-sequence-item">` +
+              `<a href="clip/${encodeURIComponent(slug)}/">` +
+                `<img src="thumbs/${encodeURIComponent(slug)}.jpg" alt="">` +
+                `<span class="search-sequence-step">${index + 1} of ${sequence.cards.length}</span>` +
+                `<span class="search-sequence-name">${escapeHtml(title)}</span>` +
+              `</a>` +
+              `<button type="button" class="search-sequence-add" data-bin-slug="${escapeHtml(slug)}">Add to clip bin</button>` +
+            `</div>`
           );
         }).join('');
+        const slugs = sequence.cards.map((card) => card.dataset.assetId).join(',');
 
         return (
           `<section class="search-sequence" aria-label="${escapeHtml(sequence.species)} sequence">` +
-            `<h2 class="search-sequence-title">${escapeHtml(sequence.species)} sequence</h2>` +
+            `<div class="search-sequence-head">` +
+              `<h2 class="search-sequence-title">${escapeHtml(sequence.species)} sequence</h2>` +
+              `<button type="button" class="search-sequence-add-all" data-bin-all data-bin-slugs="${escapeHtml(slugs)}">Add sequence to clip bin</button>` +
+            `</div>` +
             `<div class="search-sequence-strip">${items}</div>` +
           `</section>`
         );
@@ -4559,6 +4671,7 @@
         updatePageSeoKeywords();
         filterController.initTaxonomyFromCatalog();
         filterController.mountCatalog(cards);
+        paintBinButtons();
         if (!queryFromUrl) return;
         filterController.updateSearchChrome();
         filterController.filterArchive({ scrollToGrid: true });
@@ -4789,7 +4902,7 @@
         return;
       }
 
-      if (e.target.closest('.card-title-link')) return;
+      if (e.target.closest('.card-title-link, .card-bin-btn')) return;
 
       const card = e.target.closest('.media-card');
       if (card) openModal(card);
@@ -4818,11 +4931,11 @@
       const item = buildCartItemFromAsset(activeAsset);
       if (licenseCart.has(item.slug)) {
         licenseCart.remove(item.slug);
-        showToast('Removed from cart.');
+        showToast('Removed from clip bin.');
       } else {
         licenseCart.add(item);
         const count = licenseCart.count();
-        showToast(`Added to cart (${count} clip${count !== 1 ? 's' : ''}).`);
+        showToast(`Added to clip bin (${count} clip${count !== 1 ? 's' : ''}).`);
       }
       updateModalCartButton(activeAsset);
     });

@@ -40,10 +40,12 @@ class LicenseCart {
   }
 
   has(slug) {
+    this.load();
     return this.items.some((item) => item.slug === slug);
   }
 
   add(item) {
+    this.load();
     if (!item?.slug || this.has(item.slug)) return false;
     this.items.push({ ...item, addedAt: Date.now() });
     this.save();
@@ -52,6 +54,7 @@ class LicenseCart {
   }
 
   remove(slug) {
+    this.load();
     const before = this.items.length;
     this.items = this.items.filter((item) => item.slug !== slug);
     if (this.items.length === before) return false;
@@ -61,6 +64,7 @@ class LicenseCart {
   }
 
   clear() {
+    this.load();
     if (this.items.length === 0) return;
     this.items = [];
     this.save();
@@ -68,6 +72,7 @@ class LicenseCart {
   }
 
   count() {
+    this.load();
     return this.items.length;
   }
 }
@@ -76,7 +81,7 @@ function buildCartLicenseMailto(items, recipient) {
   const count = items.length;
   const subject = count === 1
     ? `License Request — ${items[0].reelId}`
-    : `License Request — ${count} clips (Cart)`;
+    : `License Request — ${count} clips (Clip bin)`;
 
   const clipBlocks = items.map((item, index) => {
     const lines = [
@@ -99,7 +104,7 @@ function buildCartLicenseMailto(items, recipient) {
     'Please advise on rates and delivery of low-resolution time-coded review files.',
     '',
     '—',
-    '(Sent via Indo Pacific Stock catalog cart)',
+    '(Sent via Indo Pacific Stock clip bin)',
   ].join('\n');
 
   const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -146,17 +151,17 @@ function buildShotListUrl(items, origin) {
 }
 
 function buildFallbackMailto(recipient, count) {
-  const subject = `License Request — ${count} clips (Cart)`;
+  const subject = `License Request — ${count} clips (Clip bin)`;
   const body = [
     'Hello Indo Pacific Stock Licensing,',
     '',
-    'I would like to request license terms and master raw files for the clips in my cart.',
-    'The full cart details are pasted below from my clipboard.',
+    'I would like to request license terms and master raw files for the clips in my clip bin.',
+    'The full clip bin details are pasted below from my clipboard.',
     '',
     'Please advise on rates and delivery of low-resolution time-coded review files.',
     '',
     '—',
-    '(Sent via Indo Pacific Stock catalog cart)',
+    '(Sent via Indo Pacific Stock clip bin)',
   ].join('\n');
 
   return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

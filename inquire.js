@@ -57,8 +57,8 @@ function applyQueryPrefill() {
       : 'License request';
     if (lead) {
       lead.textContent = items.length
-        ? 'Your cart is listed below. Add usage, territory, and term so we can quote without a follow-up email.'
-        : 'Your cart is empty. Paste reel IDs below, or add clips from the archive first.';
+        ? 'Your clip bin is listed below. Add usage, territory, and term so we can quote without a follow-up email.'
+        : 'Your clip bin is empty. Paste reel IDs below, or add clips from the archive first.';
     }
     if (clipsField && items.length) clipsField.value = formatClipLines(items);
     return;
