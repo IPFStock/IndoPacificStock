@@ -877,6 +877,60 @@
       margin-top: 0.5rem;
     }
 
+    .search-sequences {
+      display: grid;
+      gap: 1.25rem;
+      margin: 0 0 1.5rem;
+    }
+
+    .search-sequences[hidden] {
+      display: none;
+    }
+
+    .search-sequence-title {
+      margin: 0 0 0.55rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .search-sequence-strip {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+    }
+
+    .search-sequence-item {
+      flex: 0 0 11.5rem;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .search-sequence-item img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: var(--video-stage);
+      border-radius: 2px;
+    }
+
+    .search-sequence-step {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .search-sequence-name {
+      display: block;
+      margin-top: 0.1rem;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
     .collections-guide {
       margin-top: 0;
       margin-bottom: 1rem;
@@ -2709,6 +2763,8 @@
     <section class="zone zone-showcase" id="zone-showcase" aria-label="Footage catalog">
       <p class="results-bar" id="results-count" aria-live="polite">Loading catalog…</p>
 
+      <div class="search-sequences" id="search-sequences" hidden></div>
+
       <div class="media-grid" id="media-grid" aria-busy="true">
         <!-- Cards injected dynamically from videos/*.json -->
       </div>
@@ -2905,7 +2961,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=sequence1"></script>
   <script src="cart.js?v=2"></script>
   <script>
   (async function () {
@@ -3172,6 +3228,7 @@
       onCardsAppended: (appendedCards) => {
         appendedCards.forEach((card) => observeCardVideoPreview(card));
       },
+      onFilterComplete: (matchedCards) => renderSearchSequences(matchedCards),
       taxonomicSelects: {
         taxaCategory: filterTaxaCategory,
       },
@@ -3864,6 +3921,7 @@
       article.dataset.videoFallback = videoFallback;
       article.dataset.meta = metaLine;
       article.dataset.keywords = keywords.join(', ');
+      article.dataset.fileName = data.technicalSpecs?.fileName || '';
       const searchBlob = assetSearchText(enriched);
       cardSearchIndex.set(article, searchBlob);
       article.setAttribute('data-asset-index', searchBlob);
@@ -4322,12 +4380,158 @@
       return entries;
     }
 
+    const sheetOrderByFile = new Map();
+
+    function sheetFileToMp4(name) {
+      const trimmed = String(name || '').trim();
+      if (!trimmed) return '';
+      if (/\.mp4$/i.test(trimmed)) return trimmed.toLowerCase();
+      const base = trimmed.replace(/\.[^/.]+$/, '');
+      return `${base.replace(/_\d{3}$/, '')}.mp4`.toLowerCase();
+    }
+
+    function parseCsvRecords(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+      const source = String(text || '');
+
+      for (let i = 0; i < source.length; i += 1) {
+        const ch = source[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (source[i + 1] === '"') {
+              field += '"';
+              i += 1;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            field += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ',') {
+          row.push(field);
+          field = '';
+        } else if (ch === '\n') {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = '';
+        } else if (ch !== '\r') {
+          field += ch;
+        }
+      }
+
+      if (field || row.length) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    async function fetchSheetOrder() {
+      try {
+        const response = await fetch(`MasterMetaData.csv${catalogCacheBust()}`);
+        if (!response.ok) return;
+        const records = parseCsvRecords(await response.text());
+        const header = records[0] || [];
+        const fileIndex = header.findIndex((name) => /^(file name|clip name)$/i.test(String(name || '').trim()));
+        if (fileIndex < 0) return;
+
+        records.slice(1).forEach((record, index) => {
+          const mp4 = sheetFileToMp4(record[fileIndex]);
+          if (mp4 && !sheetOrderByFile.has(mp4)) {
+            sheetOrderByFile.set(mp4, index + 2);
+          }
+        });
+      } catch (err) {
+        console.warn('Could not load metadata sheet order', err);
+      }
+    }
+
+    function applySheetOrder(cardList) {
+      cardList.forEach((card) => {
+        const order = sheetOrderByFile.get(String(card.dataset.fileName || '').toLowerCase());
+        if (order) card.dataset.sheetOrder = String(order);
+      });
+    }
+
+    function renderSearchSequences(matchedCards) {
+      const host = document.getElementById('search-sequences');
+      if (!host) return;
+
+      const query = searchInput.value.trim();
+      if (!query) {
+        host.hidden = true;
+        host.innerHTML = '';
+        return;
+      }
+
+      const groups = new Map();
+      (matchedCards || []).forEach((card) => {
+        if (Number(card.dataset.rating) === 1) return;
+        const species = String(card.dataset.species || '').trim();
+        if (!species) return;
+        if (!groups.has(species)) groups.set(species, []);
+        groups.get(species).push(card);
+      });
+
+      const sequences = [...groups.entries()]
+        .filter(([, speciesCards]) => speciesCards.length >= 2)
+        .map(([species, speciesCards]) => ({
+          species,
+          cards: speciesCards.slice().sort((a, b) => {
+            const orderA = Number(a.dataset.sheetOrder) || Number.POSITIVE_INFINITY;
+            const orderB = Number(b.dataset.sheetOrder) || Number.POSITIVE_INFINITY;
+            if (orderA !== orderB) return orderA - orderB;
+            return String(a.dataset.fileName || '').localeCompare(String(b.dataset.fileName || ''));
+          }),
+        }))
+        .sort((a, b) => {
+          const orderA = Number(a.cards[0].dataset.sheetOrder) || Number.POSITIVE_INFINITY;
+          const orderB = Number(b.cards[0].dataset.sheetOrder) || Number.POSITIVE_INFINITY;
+          return orderA - orderB;
+        });
+
+      if (sequences.length === 0) {
+        host.hidden = true;
+        host.innerHTML = '';
+        return;
+      }
+
+      host.hidden = false;
+      host.innerHTML = sequences.map((sequence) => {
+        const items = sequence.cards.map((card, index) => {
+          const slug = card.dataset.assetId;
+          const title = card.dataset.title || '';
+          return (
+            `<a class="search-sequence-item" href="clip/${encodeURIComponent(slug)}/">` +
+              `<img src="thumbs/${encodeURIComponent(slug)}.jpg" alt="">` +
+              `<span class="search-sequence-step">${index + 1} of ${sequence.cards.length}</span>` +
+              `<span class="search-sequence-name">${escapeHtml(title)}</span>` +
+            `</a>`
+          );
+        }).join('');
+
+        return (
+          `<section class="search-sequence" aria-label="${escapeHtml(sequence.species)} sequence">` +
+            `<h2 class="search-sequence-title">${escapeHtml(sequence.species)} sequence</h2>` +
+            `<div class="search-sequence-strip">${items}</div>` +
+          `</section>`
+        );
+      }).join('');
+    }
+
     async function loadCatalog() {
       grid.innerHTML = '<div class="empty-state"><strong>Loading catalog…</strong>Fetching footage metadata.</div>';
       grid.setAttribute('aria-busy', 'true');
 
       const catalogEntries = await fetchCatalogEntries();
       const featuredSlugs = await fetchFeaturedSlugs(catalogCacheBust());
+      await fetchSheetOrder();
 
       const heroCount = document.getElementById('hero-count');
       if (heroCount) heroCount.textContent = String(catalogEntries.length);
@@ -4340,6 +4544,7 @@
       }
 
       let loadedCards = catalogEntries.map(({ slug, data }) => buildCard(data, slug));
+      applySheetOrder(loadedCards);
 
       grid.innerHTML = '';
       grid.removeAttribute('aria-busy');
@@ -4364,6 +4569,7 @@
       try {
         const syncedCards = await syncCatalogWithGithub(loadedCards);
         if (syncedCards.length !== loadedCards.length) {
+          applySheetOrder(syncedCards);
           showCatalog(sortCatalogCards(syncedCards, featuredSlugs));
         }
       } catch (err) {

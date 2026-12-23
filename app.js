@@ -189,6 +189,10 @@ function compareHeroFirst(aValue, bValue) {
   return heroB - heroA;
 }
 
+function rewriteSearchSynonyms(query) {
+  return String(query || '').replace(/\b(?:sea[\s-]+snakes?|seasnakes?)\b/gi, 'sea krait');
+}
+
 function matchesSearchQuery(haystack, query, tokensOverride) {
   const text = String(haystack || '').toLowerCase();
   const raw = String(query || '');
@@ -693,6 +697,7 @@ class CatalogFilterController {
       onRenderComplete: (total, shown) => this.updateResultsCount(total, shown),
       onCardsAppended: config.onCardsAppended,
     });
+    this.onFilterComplete = config.onFilterComplete;
   }
 
   initCollectionPortal(rail) {
@@ -738,7 +743,8 @@ class CatalogFilterController {
   }
 
   computeSearchResolution(query) {
-    const normalized = String(query || '').trim();
+    const typed = String(query || '').trim();
+    const normalized = rewriteSearchSynonyms(typed).trim();
     if (!normalized) {
       return { mode: 'none', tokens: [], corrections: [], displayQuery: '' };
     }
@@ -753,7 +759,13 @@ class CatalogFilterController {
     ));
 
     if (tokenMatchesAnyCard(rawTokens)) {
-      return { mode: 'exact', tokens: rawTokens, corrections: [], displayQuery: normalized };
+      const synonym = normalized.toLowerCase() !== typed.toLowerCase();
+      return {
+        mode: synonym ? 'synonym' : 'exact',
+        tokens: rawTokens,
+        corrections: [],
+        displayQuery: normalized,
+      };
     }
 
     if (!this.searchVocabulary || this.searchVocabulary.size === 0) {
@@ -847,10 +859,10 @@ class CatalogFilterController {
   }
 
   cardMatchesFilters(card) {
-    const query = this.searchInput.value.trim();
+    const query = rewriteSearchSynonyms(this.searchInput.value.trim());
     const filtersMatch = this.matchesMacroFilters(card);
 
-    if (!query) return filtersMatch;
+    if (!this.searchInput.value.trim()) return filtersMatch;
 
     const resolution = this.getSearchResolution();
     if (resolution.mode === 'none') return false;
@@ -918,7 +930,7 @@ class CatalogFilterController {
       ? 'Showing 0 clips'
       : `Showing ${displayShown} of ${total} clip${total !== 1 ? 's' : ''}`;
 
-    if (resolution?.mode === 'fuzzy' && total > 0) {
+    if ((resolution?.mode === 'fuzzy' || resolution?.mode === 'synonym') && total > 0) {
       text += ` — results for “${resolution.displayQuery}”`;
     }
 
@@ -935,6 +947,10 @@ class CatalogFilterController {
     });
 
     this.paginator.resetAndRender();
+
+    if (typeof this.onFilterComplete === 'function') {
+      this.onFilterComplete(filtered);
+    }
 
     if (options.scrollToGrid) {
       requestAnimationFrame(() => this.scrollToResults());
@@ -988,6 +1004,7 @@ window.IPFStockFilters = {
   isHeroClip,
   compareHeroFirst,
   matchesSearchQuery,
+  rewriteSearchSynonyms,
   matchesBroadCategory,
   buildCategoryTermIndex,
   buildSearchVocabulary,
