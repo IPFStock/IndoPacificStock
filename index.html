@@ -3871,7 +3871,7 @@
       article.innerHTML =
         `<div class="video-wrap is-loading">` +
           `<img class="card-poster" src="thumbs/${encodeURIComponent(slug)}.jpg" alt="" decoding="async">` +
-          `<video muted loop playsinline preload="none" poster="thumbs/${encodeURIComponent(slug)}.jpg" aria-label="${escapeHtml(data.title)} preview" itemprop="contentUrl"></video>` +
+          `<video muted loop playsinline preload="none" poster="thumbs/${encodeURIComponent(slug)}.jpg" aria-label="${escapeHtml(data.title)} preview"></video>` +
           `<span class="play-hint">Preview</span>` +
           `<div class="video-status video-status--error" hidden>Preview unavailable — check that the video URL is public and reachable.</div>` +
         `</div>` +
@@ -3880,6 +3880,7 @@
           `<meta itemprop="description" content="${escapeHtml(data.description)}">` +
           `<meta itemprop="uploadDate" content="${escapeHtml(uploadDate)}">` +
           `<meta itemprop="thumbnailUrl" content="https://indopacificstock.com/thumbs/${encodeURIComponent(slug)}.jpg">` +
+          `<meta itemprop="contentUrl" content="${escapeHtml(videoFallback || videoUrl)}">` +
           `<h2 class="card-title" itemprop="headline"><a class="card-title-link" href="clip/${escapeHtml(slug)}/" itemprop="url">${escapeHtml(displayTitle(data.title))}</a></h2>` +
           `<p class="card-meta">${escapeHtml(cardMetaText(enriched))}</p>` +
         `</div>`;
